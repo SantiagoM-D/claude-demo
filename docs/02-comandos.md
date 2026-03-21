@@ -44,7 +44,17 @@
 | **Vim mode** | Navegación estilo Vim en el prompt de entrada | `/vim` |
 | **Auto-memory** | Activa/desactiva que Claude guarde sus propias notas | — |
 
-Lo que cambies en `/config` se guarda en `~/.claude/settings.json`. Si quieres que aplique solo al proyecto actual (y compartirlo con el equipo), muévelo a `.claude/settings.json`.
+Lo que cambies en `/config` se guarda en alguno de estos archivos según el alcance:
+
+| Archivo | Alcance | Efecto |
+|---------|---------|--------|
+| `~/.claude/settings.json` | **Global** — todos tus proyectos | Tus preferencias personales por defecto (modelo, tema, vim mode) |
+| `.claude/settings.json` | **Proyecto** — este repo, todo el equipo | Reglas compartidas: permisos, hooks, modo de permisos del proyecto |
+| `.claude/settings.local.json` | **Proyecto** — solo tú, no se sube a git | Tus overrides personales sobre el proyecto (modelo distinto, permisos extra) |
+
+**Precedencia**: `settings.local.json` > `settings.json` del proyecto > `~/.claude/settings.json`
+
+Por defecto `/config` escribe en el global (`~/.claude/`). Para moverlo al proyecto, edita `.claude/settings.json` manualmente. Ver detalle completo en [04 — Permisos](04-permisos.md#scopes-de-configuración).
 
 ### Código y git
 
