@@ -156,6 +156,25 @@ Los permisos se pueden configurar en distintos niveles:
 
 **Precedencia**: política > CLI flags > settings.local > settings.json > settings globales
 
+### Qué va en cada archivo
+
+| Archivo | Ejemplos de qué incluir |
+|---------|------------------------|
+| `settings.json` (equipo) | Permisos para `pytest`, `pip`, hooks de autopep8, deny de `git push` |
+| `settings.local.json` (tuyo) | Modelo preferido, `Bash(open *)`, `Bash(code *)`, permisos extra personales |
+| `~/.claude/settings.json` (global) | Preferencias que aplican a todos tus proyectos |
+
+### Flujo para un dev nuevo
+
+```bash
+git clone <repo>
+cp .claude/settings.local.json.example .claude/settings.local.json
+# editar con tus preferencias (modelo, atajos, etc.)
+claude
+```
+
+El `settings.local.json` está en `.gitignore` — nunca se sube al repo.
+
 ---
 
 ## Deep Dive
