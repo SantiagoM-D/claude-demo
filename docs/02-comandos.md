@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Siguiente: [03 — CLAUDE.md](03-claude-md.md)
 >
-> **TL;DR**: Los slash commands son el panel de control de Claude Code. Los más usados: `/help`, `/clear`, `/compact`, `/commit`. Los atajos de teclado más importantes: `Ctrl+C` (cancelar), `Ctrl+O` (ver razonamiento), `Shift+Tab` (cambiar modo de permisos).
+> **Lo esencial**: Los slash commands son el panel de control de Claude Code. Los más usados: `/help`, `/clear`, `/compact`, `/commit`. Los atajos de teclado más importantes: `Ctrl+C` (cancelar), `Ctrl+O` (ver razonamiento), `Shift+Tab` (cambiar modo de permisos).
 >
 > **Comandos clave**: `/help`, `/clear`, `/commit`, `/model`, `Ctrl+O`, `Shift+Tab`
 >

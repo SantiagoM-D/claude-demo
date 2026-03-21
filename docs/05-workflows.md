@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~30 min | Siguiente: [06 — Skills](06-skills.md)
 >
-> **TL;DR**: La forma más rápida de aprender Claude Code es usarlo en código real. Esta sección tiene 4 workflows concretos usando la demo-app: bug fixing, refactoring, generación de tests y code review. Cada uno demuestra un patrón diferente.
+> **Lo esencial**: La forma más rápida de aprender Claude Code es usarlo en código real. Esta sección tiene 4 workflows concretos usando la demo-app: bug fixing, refactoring, generación de tests y code review. Cada uno demuestra un patrón diferente.
 >
 > **Comandos clave**: `/commit`, `git diff`, `git reset --hard HEAD`
 >

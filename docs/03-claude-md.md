@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Siguiente: [04 — Permisos](04-permisos.md)
 >
-> **TL;DR**: `CLAUDE.md` es el archivo donde escribes instrucciones permanentes para Claude — se carga en cada sesión. Es la forma más poderosa de condicionar el comportamiento de Claude en tu proyecto. La auto-memory es el sistema complementario donde Claude guarda sus propias notas.
+> **Lo esencial**: `CLAUDE.md` es el archivo donde escribes instrucciones permanentes para Claude — se carga en cada sesión. Es la forma más poderosa de condicionar el comportamiento de Claude en tu proyecto. La auto-memory es el sistema complementario donde Claude guarda sus propias notas.
 >
 > **Comandos clave**: `/init`, `/memory`, `@archivo`
 >

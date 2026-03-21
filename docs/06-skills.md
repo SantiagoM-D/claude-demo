@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Siguiente: [07 — Hooks](07-hooks.md)
 >
-> **TL;DR**: Las skills son comandos personalizados que puedes invocar con `/nombre-skill`. Son archivos Markdown en `.claude/skills/`. Piénsalas como macros de prompt — encapsulan un workflow repetitivo para reutilizarlo.
+> **Lo esencial**: Las skills son comandos personalizados que puedes invocar con `/nombre-skill`. Son archivos Markdown en `.claude/skills/`. Piénsalas como macros de prompt — encapsulan un workflow repetitivo para reutilizarlo.
 >
 > **Comandos clave**: `/skills`, `/simplify`, `/review`
 >

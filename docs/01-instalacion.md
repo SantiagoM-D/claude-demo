@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~5 min | Siguiente: [02 — Comandos](02-comandos.md)
 >
-> **TL;DR**: Claude Code es un CLI. Se instala con un comando, se autentica con tu cuenta de Anthropic, y se usa corriendo `claude` dentro de tu proyecto.
+> **Lo esencial**: Claude Code es un CLI. Se instala con un comando, se autentica con tu cuenta de Anthropic, y se usa corriendo `claude` dentro de tu proyecto.
 >
 > **Comandos clave**: `curl -fsSL https://claude.ai/install.sh | bash`, `claude`, `claude --help`
 >

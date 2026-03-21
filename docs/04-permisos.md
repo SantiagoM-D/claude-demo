@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Siguiente: [05 — Workflows](05-workflows.md)
 >
-> **TL;DR**: Claude Code te pide permiso antes de ejecutar acciones. Puedes controlar qué se auto-aprueba, qué siempre se bloquea, y en qué modo opera Claude (solo lectura, auto-aceptar edits, etc.). `Shift+Tab` cicla entre los modos más útiles.
+> **Lo esencial**: Claude Code te pide permiso antes de ejecutar acciones. Puedes controlar qué se auto-aprueba, qué siempre se bloquea, y en qué modo opera Claude (solo lectura, auto-aceptar edits, etc.). `Shift+Tab` cicla entre los modos más útiles.
 >
 > **Comandos clave**: `Shift+Tab`, `!comando` (bash directo), `/config`
 >

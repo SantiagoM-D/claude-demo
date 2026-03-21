@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Siguiente: [01 — Instalación](01-instalacion.md)
 >
-> **TL;DR**: Antes de tocar un comando, dos ideas que cambian cómo usas Claude Code: (1) el contexto es condicionamiento probabilístico — lo que incluyes moldea directamente la respuesta; (2) git es tu red de seguridad — te da libertad para trabajar con Claude de forma más ambiciosa.
+> **Lo esencial**: Antes de tocar un comando, dos ideas que cambian cómo usas Claude Code: (1) el contexto es condicionamiento probabilístico — lo que incluyes moldea directamente la respuesta; (2) git es tu red de seguridad — te da libertad para trabajar con Claude de forma más ambiciosa.
 >
 > **Ejercicio rápido**: Piensa en la última vez que obtuviste una respuesta vaga de un LLM. ¿Qué le faltaba al contexto?
 

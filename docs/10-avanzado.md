@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Fin de la ruta
 >
-> **TL;DR**: Tres temas avanzados para cuando ya dominas lo básico: worktrees para trabajo paralelo sin conflictos, gestión del contexto para sesiones largas, y configuración avanzada de settings.
+> **Lo esencial**: Tres temas avanzados para cuando ya dominas lo básico: worktrees para trabajo paralelo sin conflictos, gestión del contexto para sesiones largas, y configuración avanzada de settings.
 >
 > **Comandos clave**: `claude --worktree`, `/compact`, `settings.json`
 >

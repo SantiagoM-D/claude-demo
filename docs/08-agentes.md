@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Siguiente: [09 — MCP](09-mcp.md)
 >
-> **TL;DR**: Claude puede delegar tareas a subagentes — instancias especializadas de Claude con contexto propio. Los subagentes son útiles para tareas largas (no contaminan el contexto principal), para trabajo en paralelo, y para operaciones especializadas como explorar código o revisar seguridad.
+> **Lo esencial**: Claude puede delegar tareas a subagentes — instancias especializadas de Claude con contexto propio. Los subagentes son útiles para tareas largas (no contaminan el contexto principal), para trabajo en paralelo, y para operaciones especializadas como explorar código o revisar seguridad.
 >
 > **Comandos clave**: `/agents`, `isolation: worktree` en frontmatter
 >

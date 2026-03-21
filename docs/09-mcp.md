@@ -2,7 +2,7 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Siguiente: [10 — Avanzado](10-avanzado.md)
 >
-> **TL;DR**: MCP (Model Context Protocol) es el sistema que conecta Claude con herramientas externas: GitHub, bases de datos, Slack, Jira, etc. Una vez configurado un servidor MCP, Claude puede usar esas herramientas directamente en la conversación.
+> **Lo esencial**: MCP (Model Context Protocol) es el sistema que conecta Claude con herramientas externas: GitHub, bases de datos, Slack, Jira, etc. Una vez configurado un servidor MCP, Claude puede usar esas herramientas directamente en la conversación.
 >
 > **Comandos clave**: Configurar en `.claude/mcp.json` o `~/.claude/mcp.json`
 >
