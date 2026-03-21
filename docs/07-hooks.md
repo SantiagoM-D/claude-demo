@@ -1,6 +1,6 @@
 # 07 — Hooks — automatización determinista
 
-> **Ruta 2h** | Tiempo: ~10 min | Siguiente: [08 — Agentes](08-agentes.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [06 — Skills](06-skills.md) | Siguiente: [08 — Agentes](08-agentes.md)
 >
 > **Lo esencial**: Los hooks son scripts que se ejecutan automáticamente en respuesta a eventos de Claude (antes/después de editar un archivo, antes de ejecutar un comando, etc.). Son deterministas — siempre corren, independientemente de lo que Claude decida. El caso de uso más común: formatear código automáticamente después de cada edición.
 >

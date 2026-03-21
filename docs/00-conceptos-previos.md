@@ -1,6 +1,6 @@
 # 00 — Conceptos previos
 
-> **Ruta 2h** | Tiempo: ~10 min | Siguiente: [01 — Instalación](01-instalacion.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [Inicio](../README.md) | Siguiente: [01 — Instalación](01-instalacion.md)
 >
 > **Lo esencial**: Antes de tocar un comando, dos ideas que cambian cómo usas Claude Code: (1) el contexto es condicionamiento probabilístico — lo que incluyes moldea directamente la respuesta; (2) git es tu red de seguridad — te da libertad para trabajar con Claude de forma más ambiciosa.
 >

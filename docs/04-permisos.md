@@ -1,6 +1,6 @@
 # 04 — Permisos y modos de ejecución
 
-> **Ruta 2h** | Tiempo: ~10 min | Siguiente: [05 — Workflows](05-workflows.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [03 — CLAUDE.md](03-claude-md.md) | Siguiente: [05 — Workflows](05-workflows.md)
 >
 > **Lo esencial**: Claude Code te pide permiso antes de ejecutar acciones. Puedes controlar qué se auto-aprueba, qué siempre se bloquea, y en qué modo opera Claude (solo lectura, auto-aceptar edits, etc.). `Shift+Tab` cicla entre los modos más útiles.
 >

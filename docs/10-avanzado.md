@@ -1,6 +1,6 @@
 # 10 — Avanzado: worktrees, context y configuración
 
-> **Ruta 2h** | Tiempo: ~10 min | Fin de la ruta
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [09 — MCP](09-mcp.md) | Fin de la ruta
 >
 > **Lo esencial**: Tres temas avanzados para cuando ya dominas lo básico: worktrees para trabajo paralelo sin conflictos, gestión del contexto para sesiones largas, y configuración avanzada de settings.
 >

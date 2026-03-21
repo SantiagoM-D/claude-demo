@@ -1,6 +1,6 @@
 # 09 — MCP — conectar herramientas externas
 
-> **Ruta 2h** | Tiempo: ~10 min | Siguiente: [10 — Avanzado](10-avanzado.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [08 — Agentes](08-agentes.md) | Siguiente: [10 — Avanzado](10-avanzado.md)
 >
 > **Lo esencial**: MCP (Model Context Protocol) es el sistema que conecta Claude con herramientas externas: GitHub, bases de datos, Slack, Jira, etc. Una vez configurado un servidor MCP, Claude puede usar esas herramientas directamente en la conversación.
 >

@@ -1,6 +1,6 @@
 # 01 — Instalación y primer comando
 
-> **Ruta 2h** | Tiempo: ~5 min | Siguiente: [02 — Comandos](02-comandos.md)
+> **Ruta 2h** | Tiempo: ~5 min | Anterior: [00 — Conceptos previos](00-conceptos-previos.md) | Siguiente: [02 — Comandos](02-comandos.md)
 >
 > **Lo esencial**: Claude Code es un CLI. Se instala con un comando, se autentica con tu cuenta de Anthropic, y se usa corriendo `claude` dentro de tu proyecto.
 >

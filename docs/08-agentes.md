@@ -1,6 +1,6 @@
 # 08 — Agentes y subagentes
 
-> **Ruta 2h** | Tiempo: ~10 min | Siguiente: [09 — MCP](09-mcp.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [07 — Hooks](07-hooks.md) | Siguiente: [09 — MCP](09-mcp.md)
 >
 > **Lo esencial**: Claude puede delegar tareas a subagentes — instancias especializadas de Claude con contexto propio. Los subagentes son útiles para tareas largas (no contaminan el contexto principal), para trabajo en paralelo, y para operaciones especializadas como explorar código o revisar seguridad.
 >

@@ -1,6 +1,6 @@
 # 05 — Workflows reales con la demo-app
 
-> **Ruta 2h** | Tiempo: ~30 min | Siguiente: [06 — Skills](06-skills.md)
+> **Ruta 2h** | Tiempo: ~30 min | Anterior: [04 — Permisos](04-permisos.md) | Siguiente: [06 — Skills](06-skills.md)
 >
 > **Lo esencial**: La forma más rápida de aprender Claude Code es usarlo en código real. Esta sección tiene 4 workflows concretos usando la demo-app: bug fixing, refactoring, generación de tests y code review. Cada uno demuestra un patrón diferente.
 >

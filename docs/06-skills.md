@@ -1,6 +1,6 @@
 # 06 — Skills — comandos reutilizables
 
-> **Ruta 2h** | Tiempo: ~10 min | Siguiente: [07 — Hooks](07-hooks.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [05 — Workflows](05-workflows.md) | Siguiente: [07 — Hooks](07-hooks.md)
 >
 > **Lo esencial**: Las skills son comandos personalizados que puedes invocar con `/nombre-skill`. Son archivos Markdown en `.claude/skills/`. Piénsalas como macros de prompt — encapsulan un workflow repetitivo para reutilizarlo.
 >
