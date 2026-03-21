@@ -62,7 +62,7 @@ Por defecto `/config` escribe en el global (`~/.claude/`). Para moverlo al proye
 |---------|----------|
 | `/commit` | Genera y ejecuta un git commit con mensaje automático |
 | `/init` | Genera un CLAUDE.md analizando el proyecto actual |
-| `/review` | Pide una revisión de código con subagente especializado |
+| `/review` | Revisión de código con subagente — comando nativo de Claude Code, sus instrucciones internas no son visibles ni editables. Si necesitas controlar exactamente qué revisa y cómo, crea una skill propia (ver [06 — Skills](06-skills.md)) |
 
 ### Información
 
