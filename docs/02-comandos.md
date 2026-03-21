@@ -26,10 +26,25 @@
 
 | Comando | Qué hace |
 |---------|----------|
-| `/config` | Abre el menú de configuración interactivo (tema, modelo, defaults) |
+| `/config` | Abre el menú de configuración interactivo — ver detalle abajo |
 | `/model` | Cambia el modelo de IA para la sesión actual |
 | `/fast` | Activa modo rápido — usa Haiku (más rápido, menos potente, más barato) |
 | `/memory` | Muestra y edita los archivos CLAUDE.md y la auto-memory |
+
+#### Qué puedes configurar con `/config`
+
+| Opción | Qué controla | Equivalente |
+|--------|-------------|-------------|
+| **Modelo** | Cambia entre Opus, Sonnet, Haiku | `/model` |
+| **Modo de permisos** | `default` / `acceptEdits` / `plan` — cuándo Claude pide confirmación | `Shift+Tab` para ciclar |
+| **Tema** | `dark`, `light`, `system` — colores del diff y el prompt | — |
+| **Extended thinking** | Muestra u oculta el razonamiento interno | `Alt+T` |
+| **Sandbox** | Aísla los subprocesos de Bash a nivel de OS | — |
+| **Notificaciones** | Alertas de escritorio cuando Claude termina o necesita input | hooks de `Notification` |
+| **Vim mode** | Navegación estilo Vim en el prompt de entrada | `/vim` |
+| **Auto-memory** | Activa/desactiva que Claude guarde sus propias notas | — |
+
+Lo que cambies en `/config` se guarda en `~/.claude/settings.json`. Si quieres que aplique solo al proyecto actual (y compartirlo con el equipo), muévelo a `.claude/settings.json`.
 
 ### Código y git
 
