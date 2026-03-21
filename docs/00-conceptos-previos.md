@@ -14,9 +14,7 @@
 
 Un modelo de lenguaje es esencialmente esto:
 
-```
-P(siguiente_token | todo_lo_anterior)
-```
+$$P(\text{siguiente\_token} \mid \text{todo\_lo\_anterior})$$
 
 Cada token que genera depende de una distribución de probabilidad condicionada por todo lo que hay en el contexto. Esto no es una metáfora — es literalmente cómo funciona la arquitectura transformer.
 
