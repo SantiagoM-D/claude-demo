@@ -29,7 +29,7 @@
 | `/config` | Abre el menú de configuración interactivo — ver detalle abajo |
 | `/model` | Cambia el modelo de IA para la sesión actual |
 | `/fast` | Activa modo rápido — usa Haiku (más rápido, menos potente, más barato) |
-| `/memory` | Abre un panel que muestra qué archivos de instrucciones están cargados en esta sesión (todos los CLAUDE.md activos) y un link a la carpeta de auto-memory donde Claude guarda sus propias notas. Desde ahí puedes editar cualquiera de esos archivos directamente |
+| `/memory` | Abre para editar los archivos CLAUDE.md activos en la sesión — primero el del proyecto (`./CLAUDE.md`), luego el global (`~/.claude/CLAUDE.md`). Si la auto-memory está activada (ver `/config`), también muestra las notas que Claude ha guardado automáticamente sobre tu proyecto entre sesiones |
 
 #### Qué puedes configurar con `/config`
 
