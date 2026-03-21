@@ -1,0 +1,17 @@
+{
+  "_comment": "Hook: formatea archivos Python automáticamente después de cada edición",
+  "_instrucciones": "Copia el contenido de 'hooks' a tu .claude/settings.json",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE=$(python3 -c \"import sys,json; d=json.load(sys.stdin); print(d.get('tool_input',{}).get('file_path',''))\" <<< \"$CLAUDE_TOOL_INPUT\"); if [[ \"$FILE\" == *.py ]] && [[ -f \"$FILE\" ]]; then autopep8 --in-place \"$FILE\" && echo \"Formatted: $FILE\" >&2; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

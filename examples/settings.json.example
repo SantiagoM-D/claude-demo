@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read",
+      "Bash(pytest *)",
+      "Bash(pytest)",
+      "Bash(pip install *)",
+      "Bash(pip install -r *)",
+      "Bash(pip list)",
+      "Bash(pip show *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git checkout *)",
+      "Bash(git branch *)",
+      "Bash(uvicorn *)",
+      "Bash(python *)",
+      "Bash(flake8 *)",
+      "Bash(mypy *)",
+      "Bash(autopep8 *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(rm -rf *)",
+      "Bash(DROP *)",
+      "Bash(truncate *)",
+      "Edit(.env)",
+      "Edit(.env.*)",
+      "Edit(*.pem)",
+      "Edit(*.key)"
+    ]
+  },
+  "env": {
+    "PYTHONPATH": ".",
+    "LOG_LEVEL": "DEBUG"
+  },
+  "autoMemoryEnabled": true
+}

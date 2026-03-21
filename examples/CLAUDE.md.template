@@ -1,0 +1,66 @@
+# [Nombre del Proyecto] — Instrucciones para Claude
+
+## Contexto del proyecto
+[1-2 oraciones describiendo qué hace el proyecto y para quién]
+
+## Stack
+- Python [versión]
+- FastAPI / Django / Flask — [elige y borra los demás]
+- Base de datos: PostgreSQL / SQLite / [otra]
+- Tests: pytest, httpx
+- Linting: flake8, mypy
+- Formateo: autopep8 / black
+
+## Comandos clave
+```bash
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Correr la app
+uvicorn app:app --reload          # FastAPI
+# python manage.py runserver      # Django
+
+# Tests
+pytest -v
+pytest -v --cov=. --cov-report=html  # con cobertura
+
+# Lint y formato
+flake8 .
+mypy .
+autopep8 --in-place --recursive .
+```
+
+## Reglas de código
+- Type hints obligatorios en todas las funciones y métodos
+- Modelos Pydantic para todos los request/response bodies en FastAPI
+- Nunca retornar dicts crudos desde endpoints — siempre usar modelos
+- [agrega tus reglas específicas aquí]
+
+## Estilo
+- Indentación: 4 espacios
+- Nombres de variables y funciones: snake_case
+- Nombres de clases: PascalCase
+- Máximo 100 caracteres por línea
+- Docstrings en funciones públicas
+
+## Patrones del proyecto
+- Errores HTTP: usar `HTTPException(status_code=..., detail=...)`
+- Logging: módulo `logging` estándar, nivel INFO
+- Configuración: variables de entorno via `pydantic-settings`
+- [agrega patrones específicos de tu proyecto]
+
+## Lo que NO hacer
+- No usar `print()` para debugging — usar `logging`
+- No hacer commits con tests fallando
+- No exponer stack traces al cliente en producción
+- [agrega tus prohibiciones específicas]
+
+## Workflow de Git
+- Commits frecuentes y pequeños
+- Formato: `tipo: descripción corta` (feat, fix, refactor, test, docs, chore)
+- Correr `pytest` antes de cada commit
+- Ramas: `feature/nombre`, `fix/nombre`, `refactor/nombre`
+
+## Referencias útiles
+@README.md
+@pyproject.toml
