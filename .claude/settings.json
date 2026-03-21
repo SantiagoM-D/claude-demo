@@ -1,0 +1,44 @@
+{
+  "_comment": "Configuración compartida del proyecto — se versiona en git. Define lo que el PROYECTO necesita: permisos para correr tests, hooks de calidad de código, etc. NO incluyas preferencias personales (modelo, tema) — esas van en settings.local.json",
+
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Read",
+      "Bash(pytest *)",
+      "Bash(pytest)",
+      "Bash(pip install -r *)",
+      "Bash(uvicorn *)",
+      "Bash(python -m *)",
+      "Bash(flake8 *)",
+      "Bash(mypy *)",
+      "Bash(autopep8 *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git diff)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(rm -rf *)",
+      "Edit(.env)",
+      "Edit(.env.*)"
+    ]
+  },
+
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE=$(python3 -c \"import sys,json,os; d=json.loads(os.environ.get('CLAUDE_TOOL_INPUT','{}')); print(d.get('file_path',''))\" 2>/dev/null); if [[ \"$FILE\" == *.py ]] && [[ -f \"$FILE\" ]]; then autopep8 --in-place \"$FILE\"; fi"
+          }
+        ]
+      }
+    ]
+  }
+}

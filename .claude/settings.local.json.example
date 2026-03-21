@@ -1,0 +1,13 @@
+{
+  "_comment": "Copia este archivo como settings.local.json y personalízalo. NO se versiona (está en .gitignore). Aquí van tus preferencias personales que sobreescriben settings.json",
+
+  "model": "claude-sonnet-4-6",
+
+  "permissions": {
+    "allow": [
+      "Bash(open *)",
+      "Bash(code *)",
+      "Bash(pbcopy)"
+    ]
+  }
+}
