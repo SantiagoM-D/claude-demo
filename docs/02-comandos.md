@@ -94,11 +94,15 @@ Por defecto `/config` escribe en el global (`~/.claude/`). Para moverlo al proye
 
 ### Cambiar modo de permisos
 
-| Atajo | Acción |
-|-------|--------|
-| `Shift+Tab` | Cicla entre modos: normal → plan (solo lectura) → auto-accept edits |
+`Shift+Tab` cicla entre los tres modos sin salir de la sesión:
 
-Esto es muy útil: sin salir de la sesión puedes pasar a modo seguro (plan) para explorar sin riesgo, o a modo rápido (auto-accept) cuando confías en lo que Claude está haciendo.
+| Modo | Qué puede hacer Claude | Cuándo usarlo |
+|------|----------------------|---------------|
+| **normal** (default) | Leer, editar, ejecutar comandos — pide confirmación la primera vez que usa cada herramienta nueva | Trabajo del día a día |
+| **plan** | Solo leer y analizar — no edita ni ejecuta nada hasta que apruebes el plan | Explorar código sin riesgo, entender un proyecto nuevo, revisar antes de un cambio grande |
+| **auto-accept edits** | Leer, editar y crear archivos sin pedir confirmación — sí pide permiso para ejecutar comandos en bash | Cuando ya confías en lo que Claude está haciendo y quieres velocidad sin interrupciones |
+
+El indicador de modo aparece en el prompt de Claude para que siempre sepas en cuál estás.
 
 ### Edición de texto
 
