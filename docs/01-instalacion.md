@@ -41,6 +41,8 @@ claude --help
 
 ## Autenticación
 
+> Todos estos comandos van en el **terminal**, antes de abrir una sesión.
+
 La primera vez que corres `claude`, te pide autenticarte. Tienes tres opciones:
 
 | Método | Cuándo usarlo |
@@ -50,13 +52,13 @@ La primera vez que corres `claude`, te pide autenticarte. Tienes tres opciones:
 | AWS Bedrock / Google Vertex | Entornos enterprise con control de infraestructura |
 
 ```bash
-# Primera vez — abre el navegador para login
+# terminal — primera vez, abre el navegador para login
 claude
 
-# Ver estado de autenticación
+# terminal — ver estado de autenticación
 claude auth status
 
-# Cambiar cuenta / cerrar sesión
+# terminal — cambiar cuenta / cerrar sesión
 claude auth logout
 ```
 
@@ -65,26 +67,42 @@ claude auth logout
 ## Primer uso
 
 ```bash
-# Navega a tu proyecto
+# terminal — navega a tu proyecto
 cd mi-proyecto
 
-# Inicia Claude Code
+# terminal — inicia Claude Code (abre la sesión interactiva)
 claude
 ```
 
 Claude lee el directorio actual. Si hay un `CLAUDE.md`, lo carga automáticamente.
 
-### Flags útiles desde el inicio
+A partir de aquí estás **dentro de la sesión** — lo que escribes va directo a Claude.
+
+### Cómo distinguir dónde estás
+
+| Contexto | Cómo se ve |
+|----------|------------|
+| Terminal normal | Prompt de tu shell: `$`, `>`, `❯` |
+| Sesión de Claude | Prompt de Claude con indicador de modo |
+
+Para salir de la sesión y volver al terminal: `Ctrl+D` o `/exit`.
+
+### Flags al abrir la sesión — van en el terminal
 
 ```bash
-# Modo solo lectura — Claude analiza pero no edita
+# terminal — abre en modo solo lectura (Claude analiza pero no edita)
 claude --permission-mode plan
 
-# Ejecutar una tarea sin modo interactivo
+# terminal — ejecuta una tarea y cierra sin abrir sesión interactiva
 claude -p "resume qué hace este proyecto"
+```
 
-# Ver el modelo y configuración actual
-claude /config
+### Comandos dentro de la sesión — van en Claude
+
+```
+/config       ← ver y cambiar modelo, tema, configuración
+/help         ← lista de todos los comandos disponibles
+! git status  ← ejecutar un comando de terminal sin salir de la sesión
 ```
 
 ---
