@@ -53,13 +53,14 @@ Con `CLAUDE.md` que dice:
 
 ### Por qué esto importa para cada herramienta
 
-| Herramienta | Cómo condiciona el contexto |
-|-------------|----------------------------|
-| `CLAUDE.md` | Instrucciones que se cargan en cada sesión |
-| Hooks | Fuerzan comportamientos de forma determinista (no probabilística) |
-| Permisos | Restringen el espacio de acciones posibles |
-| Prompts ricos | Reducen la entropía de la respuesta específica |
-| Subagentes | Contextos aislados con condicionamiento propio |
+| Herramienta | Cómo condiciona el contexto | Tipo de condicionamiento |
+|-------------|----------------------------|--------------------------|
+| `CLAUDE.md` | Instrucciones que se cargan en cada sesión | **Probabilístico persistente** — desplaza la distribución base en toda la sesión; Claude puede ignorarlo si el prompt lo contradice |
+| Skills | Instrucciones especializadas que se inyectan al invocar `/skill` | **Probabilístico situacional** — condiciona solo durante la ejecución de esa skill; más específico que CLAUDE.md porque aplica a un contexto acotado |
+| Prompts ricos | Reducen la entropía de la respuesta específica | **Probabilístico puntual** — el condicionamiento más directo y fuerte, pero solo dura un turno; sin contexto persistente se "olvida" |
+| Subagentes | Contextos aislados con condicionamiento propio | **Probabilístico aislado** — cada subagente tiene su propia distribución condicionada; lo que sabe el agente principal no contamina al subagente y viceversa |
+| Permisos | Restringen el espacio de acciones posibles | **Determinista por restricción** — no cambia lo que Claude *quiere* hacer, sino lo que *puede* hacer; actúa antes de que la distribución se materialice en acción |
+| Hooks | Ejecutan código independientemente de lo que Claude decida | **Determinista por ejecución** — el más fuerte de todos; no condiciona la distribución, la bypasea; siempre ocurre sin importar qué generó el modelo |
 
 ### La implicación práctica más importante
 
