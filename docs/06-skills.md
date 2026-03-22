@@ -75,6 +75,39 @@ visibility: "internal"             # quién puede invocarla
 
 ---
 
+## Scope: global vs proyecto
+
+| Ubicación | Alcance | Qué tiene sentido aquí |
+|-----------|---------|----------------------|
+| `~/.claude/skills/` | Todos tus proyectos | Skills personales que usas siempre: explicar código, resumir PRs, plantillas de commit |
+| `.claude/skills/` | Este proyecto (compartido con equipo) | Standards del equipo: python-review, run-tests, create-resource |
+
+**Las skills globales viajan contigo** — están disponibles en cualquier proyecto sin configuración adicional.
+
+### Ejemplo: skill global para quien está aprendiendo
+
+Guarda en `~/.claude/skills/explain-code.md`:
+
+```markdown
+---
+description: "Explica el código indicado con analogías y sin jerga técnica"
+tools: ["Read"]
+---
+
+Lee el código indicado y explícalo para alguien que está aprendiendo:
+
+1. ¿Qué hace en una oración?
+2. ¿Por qué existe? (qué problema resuelve)
+3. Explica cada parte importante con una analogía simple
+4. ¿Qué podría salir mal? ¿Cómo se maneja?
+
+Evita jerga técnica. Si necesitas usar un término técnico, explícalo primero.
+```
+
+Disponible con `/explain-code` en cualquier proyecto, sin configuración extra.
+
+---
+
 ## Ejemplo: skill para correr tests
 
 ```markdown

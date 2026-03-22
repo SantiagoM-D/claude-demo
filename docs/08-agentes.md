@@ -1,6 +1,6 @@
 # 08 — Agentes y subagentes
 
-> **Ruta 2h** | Tiempo: ~10 min | Anterior: [07 — Hooks](07-hooks.md) | Siguiente: [09 — MCP](09-mcp.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [07 — Hooks](07-hooks.md) | Siguiente: [09 — Perfiles](09-perfiles.md)
 >
 > **Lo esencial**: Claude puede delegar tareas a subagentes — instancias especializadas de Claude con contexto propio. Los subagentes son útiles para tareas largas (no contaminan el contexto principal), para trabajo en paralelo, y para operaciones especializadas como explorar código o revisar seguridad.
 >
@@ -85,6 +85,49 @@ Cuando se te pida revisar código:
 
 Sé específico. No hagas observaciones genéricas.
 ```
+
+---
+
+## Scope: global vs proyecto
+
+| Ubicación | Alcance | Qué tiene sentido aquí |
+|-----------|---------|----------------------|
+| `~/.claude/agents/` | Todos tus proyectos | Agentes personales que usas siempre: tu estilo de code review, tu forma de explicar código |
+| `.claude/agents/` | Este proyecto (equipo) | Agentes del proyecto: security-reviewer, test-generator, migration-helper |
+
+### Memoria de agentes — tres scopes
+
+Los subagentes también tienen su propia memoria persistente entre sesiones:
+
+| Ubicación | Alcance |
+|-----------|---------|
+| `~/.claude/projects/<proj>/agent-memory/` | Memoria del agente para este proyecto, solo tuya |
+| `.claude/agent-memory/` | Memoria del agente compartida con el equipo |
+| `.claude/agent-memory-local/` | Memoria local solo tuya (en .gitignore) |
+
+### Ejemplo: agente global de code review con estilo personal
+
+Guarda en `~/.claude/agents/code-reviewer.md`:
+
+```markdown
+---
+description: "Revisa código con mi estilo — prioriza legibilidad sobre optimización prematura"
+when: "cuando pida review de código o antes de hacer commit"
+tools: ["Read", "Bash"]
+---
+
+Revisa el código con estas prioridades (en orden):
+1. ¿Es legible para alguien que lo ve por primera vez?
+2. ¿Los nombres de variables y funciones explican su propósito?
+3. ¿Hay lógica duplicada que podría extraerse?
+4. ¿Los casos de error están manejados?
+5. Solo al final: consideraciones de performance
+
+Feedback directo y específico. Señala el problema y sugiere la mejora concreta.
+No hagas observaciones genéricas como "considera refactorizar esto".
+```
+
+Disponible en cualquier proyecto. El equipo no lo ve — es tu estilo personal.
 
 ---
 

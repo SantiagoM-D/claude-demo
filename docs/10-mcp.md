@@ -1,6 +1,6 @@
-# 09 — MCP — conectar herramientas externas
+# 10 — MCP — conectar herramientas externas
 
-> **Ruta 2h** | Tiempo: ~10 min | Anterior: [08 — Agentes](08-agentes.md) | Siguiente: [10 — Avanzado](10-avanzado.md)
+> **Ruta 2h** | Tiempo: ~10 min | Anterior: [09 — Perfiles](09-perfiles.md) | Siguiente: [11 — Avanzado](11-avanzado.md)
 >
 > **Lo esencial**: MCP (Model Context Protocol) es el sistema que conecta Claude con herramientas externas: GitHub, bases de datos, Slack, Jira, etc. Una vez configurado un servidor MCP, Claude puede usar esas herramientas directamente en la conversación.
 >
@@ -57,6 +57,53 @@ Los servidores MCP se configuran en `.claude/mcp.json` (proyecto) o `~/.claude/m
   }
 }
 ```
+
+---
+
+## Scope: global vs proyecto vs local
+
+MCP también respeta la jerarquía de configuración:
+
+| Archivo | Alcance | Qué tiene sentido aquí |
+|---------|---------|----------------------|
+| `~/.claude.json` | Todos tus proyectos | **MCPs personales globales**: GitHub con tu token personal, herramientas que usas en todos los proyectos |
+| `.mcp.json` | Este proyecto (equipo) | **MCPs del proyecto**: PostgreSQL del repo, Jira de tu org, APIs específicas del proyecto |
+| Entrada local en `~/.claude.json` | Solo tú en este proyecto | **Credenciales personales**: tu token para un MCP del equipo |
+
+**Regla práctica**: GitHub MCP global (cada dev tiene su propio token), PostgreSQL en el proyecto (apunta a la DB del repo).
+
+### Ejemplo: GitHub MCP global
+
+```json
+// ~/.claude.json
+{
+  "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}" }
+    }
+  }
+}
+```
+
+### Ejemplo: PostgreSQL por proyecto
+
+```json
+// .mcp.json  (en git — todo el equipo lo tiene)
+{
+  "mcpServers": {
+    "postgres": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"]
+    }
+  }
+}
+```
+
+Cada dev define `DATABASE_URL` en su entorno apuntando a su BD local.
 
 ---
 

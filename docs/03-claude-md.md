@@ -20,13 +20,39 @@ La diferencia con simplemente escribir instrucciones en cada prompt: `CLAUDE.md`
 
 ## Dónde vive CLAUDE.md
 
-| Ubicación | Alcance | Persistencia |
-|-----------|---------|--------------|
-| `./CLAUDE.md` o `./.claude/CLAUDE.md` | Solo este proyecto | Se comparte vía git |
-| `~/.claude/CLAUDE.md` | Todos tus proyectos | Personal, no se comparte |
-| Política administrada (enterprise) | Toda la organización | Controlado por admin |
+| Ubicación | Alcance | Qué define | Persistencia |
+|-----------|---------|------------|--------------|
+| `~/.claude/CLAUDE.md` | Todos tus proyectos | **Quién eres tú** — tu nivel, estilo de comunicación, preferencias personales | Personal, no se comparte |
+| `.claude/CLAUDE.md` o `./CLAUDE.md` | Solo este proyecto | **Qué es este repo** — stack, convenciones, comandos | Se comparte vía git con el equipo |
+| `~/.claude/rules/*.md` | Todos tus proyectos | Reglas globales con scope por tipo de archivo | Personal, no se comparte |
+| `.claude/rules/*.md` | Solo este proyecto | Reglas del proyecto con scope por ruta | Se comparte vía git |
+| Política administrada (enterprise) | Toda la organización | Restricciones que no se pueden sobreescribir | Controlado por admin |
 
-Claude carga en cascada: primero la política, luego el global, luego el del proyecto. Si hay conflictos, el más específico gana.
+Claude carga en cascada: política → global → proyecto. El más específico gana.
+
+**El global es tu perfil base.** Lo que defines en `~/.claude/CLAUDE.md` viaja contigo a cualquier proyecto. Es el lugar para decirle a Claude cómo comunicarse contigo.
+
+### Ejemplo: CLAUDE.md global para un usuario novato
+
+```markdown
+# Mi perfil personal
+
+## Cómo prefiero trabajar
+- Soy nuevo en programación — explica cada cambio que hagas y por qué
+- Antes de ejecutar cualquier comando que modifique archivos, dime qué va a pasar
+- Si hay conceptos que no conozco, explícalos con una analogía simple
+- Cuando algo falle, guíame paso a paso en el diagnóstico
+
+## Lo que quiero aprender
+- Prefiero entender el "por qué" además del "cómo"
+- Si hay una forma más simple de hacer algo, muéstramela
+
+## Estilo de respuesta
+- Respuestas cortas y directas, con ejemplos concretos
+- Si algo puede salir mal, avísame antes de hacerlo
+```
+
+Este archivo vive en `~/.claude/CLAUDE.md` — no en el proyecto. Se aplica en todos tus repos automáticamente.
 
 ---
 
@@ -132,6 +158,48 @@ paths:
 ```
 
 Las reglas sin `paths` aplican siempre. Las reglas con `paths` solo cargan cuando Claude lee archivos que coinciden.
+
+### Reglas globales (~/.claude/rules/)
+
+El mismo sistema existe a nivel global. La diferencia clave respecto a `~/.claude/CLAUDE.md`: las reglas son **lazy-loaded** — solo se cargan cuando Claude toca un archivo que coincide con el `paths`. Esto las hace útiles para instrucciones que aplican a ciertos tipos de archivo en *cualquier proyecto*, sin consumir contexto cuando no son relevantes.
+
+```
+~/.claude/rules/
+├── secrets.md      ← aplica a .env*, secrets*, credentials*
+├── migrations.md   ← aplica a **/migrations/**
+└── python.md       ← aplica a **/*.py
+```
+
+Ejemplos concretos:
+
+```markdown
+<!-- ~/.claude/rules/secrets.md -->
+---
+paths:
+  - "**/.env*"
+  - "**/secrets*"
+  - "**/credentials*"
+---
+
+Nunca muestres el contenido de estos archivos en la respuesta.
+Avisa antes de editar y muestra solo la línea específica a cambiar.
+```
+
+```markdown
+<!-- ~/.claude/rules/migrations.md -->
+---
+paths:
+  - "**/migrations/**"
+  - "**/alembic/**"
+---
+
+Las migraciones pueden ser irreversibles en producción.
+Muestra siempre un diff antes de editar y advierte si el cambio es destructivo.
+```
+
+**Cuándo usar global rules vs CLAUDE.md global:**
+- Regla que aplica a todo → `~/.claude/CLAUDE.md` (siempre cargado)
+- Regla que depende del tipo de archivo → `~/.claude/rules/` (se carga solo cuando es relevante)
 
 ---
 

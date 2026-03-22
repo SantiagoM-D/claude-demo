@@ -1,0 +1,21 @@
+{
+  "_comment": "Settings globales para usuario con experiencia — máxima velocidad.",
+  "_usage": "Copiar como ~/.claude/settings.json",
+
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Read",
+      "Bash(git *)",
+      "Bash(pytest *)",
+      "Bash(pip *)",
+      "Bash(make *)"
+    ],
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(rm -rf /)"
+    ]
+  },
+
+  "autoMemoryEnabled": true
+}

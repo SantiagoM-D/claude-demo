@@ -1,0 +1,23 @@
+{
+  "_comment": "Settings globales recomendados para alguien que está aprendiendo.",
+  "_usage": "Copiar como ~/.claude/settings.json",
+
+  "permissions": {
+    "defaultMode": "plan",
+    "allow": [
+      "Read",
+      "Bash(git status)",
+      "Bash(git log *)",
+      "Bash(git diff *)",
+      "Bash(pytest *)",
+      "Bash(pip install *)"
+    ],
+    "deny": [
+      "Bash(git push *)",
+      "Bash(rm -rf *)",
+      "Bash(git reset --hard *)"
+    ]
+  },
+
+  "autoMemoryEnabled": true
+}

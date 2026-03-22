@@ -202,6 +202,62 @@ Muestra todos los hooks activos agrupados por evento.
 
 ---
 
+## Scope: global vs proyecto
+
+Los hooks van en `settings.json` — cada nivel tiene sus propios hooks:
+
+| Archivo | Alcance | Qué tiene sentido aquí |
+|---------|---------|----------------------|
+| `~/.claude/settings.json` | Todos tus proyectos | **Notificaciones, preferencias personales**: alertas de escritorio, hooks que dependen de tu entorno local |
+| `.claude/settings.json` | Este proyecto (equipo) | **Calidad de código**: auto-formato, bloquear comandos peligrosos, linters del repo |
+| `.claude/settings.local.json` | Este proyecto, solo tú | **Overrides locales**: hooks que dependen de tu setup específico (editor, paths) |
+
+**Regla práctica**: si el hook necesita una herramienta instalada en tu máquina (notificador, editor) → global. Si protege el código del repo (formateo, bloqueos) → proyecto.
+
+### Ejemplo: notificación en settings global
+
+```json
+// ~/.claude/settings.json
+{
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "notify-send 'Claude Code' 'Listo — revisa el resultado'"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Ejemplo: auto-formato en settings del proyecto
+
+```json
+// .claude/settings.json  (se sube a git — todo el equipo lo tiene)
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE=$(echo $CLAUDE_TOOL_INPUT | python3 -c \"import sys,json; d=json.load(sys.stdin); print(d.get('file_path',''))\"); if [[ \"$FILE\" == *.py ]]; then autopep8 --in-place \"$FILE\"; fi"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+---
+
 ## Deep Dive
 
 ### Variables de entorno disponibles en hooks

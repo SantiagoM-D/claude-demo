@@ -147,22 +147,22 @@ Flujo típico con plan mode:
 
 Los permisos se pueden configurar en distintos niveles:
 
-| Archivo | Alcance | Quién lo ve |
-|---------|---------|-------------|
-| `~/.claude/settings.json` | Todos tus proyectos | Solo tú |
-| `.claude/settings.json` | Este proyecto | Todo el equipo (está en git) |
-| `.claude/settings.local.json` | Este proyecto | Solo tú (está en .gitignore) |
-| Política administrada | Toda la org | Admin |
+| Archivo | Alcance | Qué define | Quién lo ve |
+|---------|---------|------------|-------------|
+| `~/.claude/settings.json` | Todos tus proyectos | **Tu modo de trabajo base** — defaultMode, hooks personales, permisos que siempre quieres | Solo tú |
+| `.claude/settings.json` | Este proyecto | **Reglas del proyecto** — permisos para las herramientas del repo, hooks de calidad | Todo el equipo (git) |
+| `.claude/settings.local.json` | Este proyecto | **Tus overrides locales** — modelo preferido, permisos extra personales | Solo tú (.gitignore) |
+| Política administrada | Toda la org | Restricciones que no se pueden sobreescribir | Admin |
 
 **Precedencia**: política > CLI flags > settings.local > settings.json > settings globales
 
 ### Qué va en cada archivo
 
-| Archivo | Ejemplos de qué incluir |
-|---------|------------------------|
-| `settings.json` (equipo) | Permisos para `pytest`, `pip`, hooks de autopep8, deny de `git push` |
-| `settings.local.json` (tuyo) | Modelo preferido, `Bash(open *)`, `Bash(code *)`, permisos extra personales |
-| `~/.claude/settings.json` (global) | Preferencias que aplican a todos tus proyectos |
+| Archivo | Ejemplos de qué incluir | Efecto en el perfil |
+|---------|------------------------|---------------------|
+| `~/.claude/settings.json` (global) | `defaultMode: plan` para novatos, `defaultMode: acceptEdits` para expertos, hooks de notificación | Define cómo Claude opera contigo en cualquier proyecto |
+| `.claude/settings.json` (equipo) | Permisos para `pytest`, `pip`, hooks de autopep8, deny de `git push` | Define qué puede hacer Claude en este repo específico |
+| `.claude/settings.local.json` (tuyo) | Modelo preferido, `Bash(open *)`, `Bash(code *)` | Tus overrides sobre las reglas del equipo |
 
 ### Flujo para un dev nuevo
 

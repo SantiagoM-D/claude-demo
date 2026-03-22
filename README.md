@@ -27,8 +27,9 @@ Sigue esta tabla en orden. Cada sección tiene un bloque de resumen al tope — 
 | 6 | Skills | ~10 min | 1:25 | Crear comandos reutilizables con `/nombre`. Encapsular workflows de equipo en archivos `.md`. | [06 — Skills](docs/06-skills.md) |
 | 7 | Hooks | ~10 min | 1:35 | Automatización determinista: formatear código, bloquear comandos peligrosos, notificaciones. Exit codes para controlar el flujo. | [07 — Hooks](docs/07-hooks.md) |
 | 8 | Agentes | ~10 min | 1:45 | Delegar tareas a subagentes especializados. Crear agentes custom. Trabajo paralelo con worktree isolation. | [08 — Agentes](docs/08-agentes.md) |
-| 9 | MCP | ~10 min | 1:55 | Conectar Claude a GitHub, bases de datos, Slack. Instalar servidores MCP. Crear un servidor propio para herramientas internas. | [09 — MCP](docs/09-mcp.md) |
-| 10 | Avanzado | ~10 min | 2:05 | Worktrees para trabajo paralelo sin conflictos. Gestión del contexto en sesiones largas. Configuración avanzada de settings. | [10 — Avanzado](docs/10-avanzado.md) |
+| 9 | Perfiles | ~10 min | 1:55 | Cómo todas las capas de configuración se combinan para crear tu perfil de interacción. Templates para novice, intermediate y expert. | [09 — Perfiles](docs/09-perfiles.md) |
+| 10 | MCP | ~10 min | 2:05 | Conectar Claude a GitHub, bases de datos, Slack. Instalar servidores MCP. Crear un servidor propio para herramientas internas. | [10 — MCP](docs/10-mcp.md) |
+| 11 | Avanzado | ~10 min | 2:15 | Worktrees para trabajo paralelo sin conflictos. Gestión del contexto en sesiones largas. Configuración avanzada de settings. | [11 — Avanzado](docs/11-avanzado.md) |
 
 ---
 
@@ -38,7 +39,7 @@ Sigue esta tabla en orden. Cada sección tiene un bloque de resumen al tope — 
 
 **Quiero automatizar con hooks** → Lee [03 — CLAUDE.md](docs/03-claude-md.md) → [07 — Hooks](docs/07-hooks.md)
 
-**Quiero conectar APIs externas** → Lee [04 — Permisos](docs/04-permisos.md) → [09 — MCP](docs/09-mcp.md)
+**Quiero conectar APIs externas** → Lee [04 — Permisos](docs/04-permisos.md) → [10 — MCP](docs/10-mcp.md)
 
 **Quiero entender la teoría primero** → [00 — Conceptos previos](docs/00-conceptos-previos.md) (no te saltes esto)
 
@@ -64,3 +65,4 @@ La carpeta `examples/` tiene archivos listos para copiar:
 - `settings.json.example` — permisos comunes configurados
 - `hooks/` — hooks para formatear código, bloquear comandos, enviar notificaciones
 - `skills/` — skills para revisar código Python y correr tests
+- `profiles/` — templates de CLAUDE.md y settings.json para perfiles novice, intermediate y expert
