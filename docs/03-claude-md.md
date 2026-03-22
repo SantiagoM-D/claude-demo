@@ -56,15 +56,23 @@ Este archivo vive en `~/.claude/CLAUDE.md` — no en el proyecto. Se aplica en t
 
 ---
 
-## Cómo generarlo automáticamente
+## Cómo generarlo
+
+### El CLAUDE.md del proyecto — con `/init`
 
 ```bash
 /init
 ```
 
-Claude analiza el proyecto — lee el `package.json`, `pyproject.toml`, `Makefile`, etc. — y genera un `CLAUDE.md` con los comandos de build, test y los patrones que detecta.
+Claude analiza el repositorio — lee el `package.json`, `pyproject.toml`, `Makefile`, etc. — y genera un `.claude/CLAUDE.md` con los comandos de build, test y los patrones que detecta.
 
 Revísalo y edítalo. Es un punto de partida, no el resultado final.
+
+### El CLAUDE.md global — lo escribes tú
+
+El `~/.claude/CLAUDE.md` no se puede generar automáticamente porque describe **quién eres tú**, no un proyecto. Lo escribes una vez y lo mantienes.
+
+Punto de partida: copia uno de los templates en `examples/profiles/` según tu nivel y ajústalo.
 
 ---
 
