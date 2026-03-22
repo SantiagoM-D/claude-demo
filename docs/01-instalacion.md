@@ -175,3 +175,7 @@ Claude Code funciona bien con:
 - `tmux` — múltiples sesiones en paralelo
 - `zsh` / `fish` — autocomplete nativo
 - Terminal multiplexers — ver worktrees en sección 10
+
+---
+
+← [00 — Conceptos previos](00-conceptos-previos.md) | [02 — Slash commands →](02-comandos.md)

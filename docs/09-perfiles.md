@@ -176,3 +176,7 @@ Dev expert:  ~/.claude/CLAUDE.md = "conciso"         + .claude/CLAUDE.md = "Fast
 ```
 
 El resultado: mismo proyecto, mismas convenciones técnicas, comunicación adaptada a cada persona.
+
+---
+
+← [08 — Agentes](08-agentes.md) | [10 — MCP →](10-mcp.md)

@@ -270,6 +270,18 @@ En tu CLAUDE.md del proyecto puedes importar tu configuración personal:
 
 Útil para equipos: el CLAUDE.md del repo tiene las reglas compartidas, y cada dev tiene sus preferencias personales en su global.
 
+---
+
+## Pruébalo ahora
+
+1. **Genera el CLAUDE.md del proyecto**: En `demo-app/`, corre `/init`. Revisa el resultado — ¿capturó el stack y los comandos correctamente? Agrega una regla que no generó automáticamente.
+
+2. **Crea tu CLAUDE.md global**: Copia `examples/profiles/novice.CLAUDE.md` (o el perfil que corresponda a tu nivel) a `~/.claude/CLAUDE.md`. Abre una nueva sesión y compara el tono de las respuestas.
+
+3. **Prueba una regla con scope**: Crea `.claude/rules/tests.md` con frontmatter `paths: ["tests/**"]` y la instrucción: "Al modificar tests, siempre usa `pytest-asyncio` y nunca `unittest`". Pídele a Claude que genere un test y observa si aplica la regla.
+
+---
+
 ### Anatomía de un CLAUDE.md efectivo
 
 ```markdown
@@ -293,3 +305,7 @@ En tu CLAUDE.md del proyecto puedes importar tu configuración personal:
 ## Lo que NO hacer
 [errores comunes a evitar]
 ```
+
+---
+
+← [02 — Slash commands](02-comandos.md) | [04 — Permisos →](04-permisos.md)

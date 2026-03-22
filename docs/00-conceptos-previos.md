@@ -146,6 +146,39 @@ El punto es que puedes pedirle cosas ambiciosas porque el costo del error es rev
 
 ---
 
+## 3. Checkpoints — deshacer sin commit
+
+Además de git, Claude Code tiene su propio sistema de puntos de restauración:
+
+### Qué son
+
+Antes de cada conjunto de cambios, Claude guarda automáticamente un snapshot del estado de los archivos. Si el resultado no te gusta, puedes volver al estado anterior sin necesidad de haber hecho commit:
+
+```bash
+# Deshacer hasta el último punto de restauración
+/rewind
+```
+
+También puedes usar `Esc+Esc` como atajo de teclado para retroceder en la conversación.
+
+### Cuándo usarlo
+
+- Claude hizo cambios que no te convencen y quieres empezar de nuevo
+- Interrumpiste a Claude en medio de un cambio y el archivo quedó a medias
+- Probaste un approach diferente y quieres revertir rápido
+
+### La distinción con git
+
+| Herramienta | Para qué |
+|-------------|----------|
+| `/rewind` | Deshacer cambios del turno actual, incluso sin commit |
+| `git reset --hard HEAD` | Volver al último commit — descarta todo lo no commiteado |
+| `git reset --hard HEAD~1` | Deshacer el último commit y sus cambios |
+
+**Regla práctica**: `/rewind` para deshacer lo que acaba de hacer Claude en esta sesión → `git reset --hard` para volver a un commit específico del historial.
+
+---
+
 ## Deep Dive
 
 ### Sobre probabilidad condicional
@@ -167,3 +200,7 @@ Para entender más en profundidad cómo funciona la atención y el condicionamie
 - El concepto de "AI-assisted git workflow" está evolucionando rápido
 - Herramientas como worktrees (sección 10) permiten que múltiples sesiones de Claude trabajen en paralelo sin conflictos
 - El `/commit` de Claude genera mensajes de commit automáticamente basados en el diff — útil para mantener historial descriptivo
+
+---
+
+← [Inicio](../README.md) | [01 — Instalación →](01-instalacion.md)

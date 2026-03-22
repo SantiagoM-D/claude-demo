@@ -182,6 +182,23 @@ cp examples/skills/*.md .claude/skills/
 
 ## Deep Dive
 
+---
+
+## Pruébalo ahora
+
+1. **Instala las skills de examples/**: Copia las skills del repo al proyecto:
+   ```bash
+   mkdir -p .claude/skills
+   cp examples/skills/*.md .claude/skills/
+   ```
+   Luego usa `/python-review` en `demo-app/utils.py`.
+
+2. **Crea tu primera skill**: Crea `.claude/skills/check-types.md` con instrucciones para correr `mypy` en el proyecto y reportar solo los errores de tipo. Pruébala con `/check-types`.
+
+3. **Skill global personal**: Copia `examples/profiles/global-skill-explain-code.md` a `~/.claude/skills/explain-code.md`. Abre cualquier archivo de la demo-app y usa `/explain-code` para que Claude te lo explique.
+
+---
+
 ### Skills con variables dinámicas
 
 ```markdown
@@ -226,3 +243,7 @@ Las skills en `.claude/skills/` se versionan con git — todo el equipo las tien
 # Ver el contenido de una skill
 cat .claude/skills/python-review.md
 ```
+
+---
+
+← [05 — Workflows](05-workflows.md) | [07 — Hooks →](07-hooks.md)

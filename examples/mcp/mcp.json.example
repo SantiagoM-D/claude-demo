@@ -1,0 +1,36 @@
+{
+  "_comment": "Copia como .mcp.json en la raíz del proyecto. Requiere: npx, GITHUB_TOKEN en el entorno.",
+  "mcpServers": {
+    "github": {
+      "_comment": "GitHub MCP — gestión de issues, PRs y repos. Necesita: export GITHUB_TOKEN=ghp_...",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "postgres": {
+      "_comment": "PostgreSQL MCP — consultas a la BD del proyecto. Descomenta y ajusta DATABASE_URL.",
+      "_disabled": true,
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-postgres",
+        "${DATABASE_URL}"
+      ]
+    },
+    "filesystem": {
+      "_comment": "Filesystem MCP — acceso a directorios fuera del proyecto. Ajusta la ruta.",
+      "_disabled": true,
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/ruta/a/directorio"
+      ]
+    }
+  }
+}

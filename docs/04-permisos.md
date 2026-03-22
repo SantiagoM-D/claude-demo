@@ -179,6 +179,18 @@ El `settings.local.json` está en `.gitignore` — nunca se sube al repo.
 
 ## Deep Dive
 
+---
+
+## Pruébalo ahora
+
+1. **Cicla entre modos**: En Claude Code, presiona `Shift+Tab` tres veces. Observa cómo cambia el indicador en el prompt. Deja el modo en `plan`.
+
+2. **Pide un cambio en plan mode**: Con plan mode activo, pídele a Claude que "arregle el bug de 404 en routes/users.py". Observa que presenta el plan sin ejecutar nada. Apruébalo o cancélalo.
+
+3. **Guarda una regla durante la sesión**: Pídele a Claude que corra `pytest`. Cuando aparezca el diálogo de permiso, elige "Sí, no volver a preguntar". Verifica que la regla quedó guardada en `.claude/settings.json`.
+
+---
+
 ### Sandboxing a nivel de OS
 
 Para mayor aislamiento, puedes activar sandboxing que restringe lo que los subprocesos de Bash pueden hacer:
@@ -232,3 +244,7 @@ O revisar directamente:
 cat .claude/settings.json
 cat ~/.claude/settings.json
 ```
+
+---
+
+← [03 — CLAUDE.md](03-claude-md.md) | [05 — Workflows →](05-workflows.md)

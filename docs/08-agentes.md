@@ -212,6 +212,23 @@ claude --worktree bugfix-auth-timeout
 
 ## Deep Dive
 
+---
+
+## Pruébalo ahora
+
+1. **Lista los subagentes disponibles**: Corre `/agents` para ver los subagentes integrados (`Explore`, `Plan`).
+
+2. **Instala un agente de ejemplo**: Copia uno de los templates del repo:
+   ```bash
+   mkdir -p .claude/agents
+   cp examples/agents/test-generator.md .claude/agents/
+   ```
+   Luego pídele a Claude: "Usa el agente test-generator para generar tests de utils.py".
+
+3. **Observa un subagente en acción**: Activa verbose mode con `Ctrl+O`. Pídele a Claude que "revise los cambios recientes para problemas de seguridad". Observa cuándo delega a un subagente y qué le comunica.
+
+---
+
 ### Cadena de subagentes
 
 Los subagentes pueden a su vez lanzar subagentes:
@@ -249,3 +266,7 @@ El subagente acumula notas entre invocaciones — aprende de cada sesión que ti
 ### Debugging de subagentes
 
 Con `Ctrl+O` (verbose mode) puedes ver cuándo Claude lanza subagentes y qué les comunica. Es la forma de entender qué está pasando internamente.
+
+---
+
+← [07 — Hooks](07-hooks.md) | [09 — Perfiles →](09-perfiles.md)

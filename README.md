@@ -12,6 +12,17 @@ Bienvenido al repositorio de demo para dominar Claude Code. Este repo tiene todo
 
 ---
 
+## Cómo empezar
+
+```bash
+git clone <url-del-repo>
+cd claude-demo/
+```
+
+Eso es todo. El repo ya incluye la `demo-app/` y los `examples/`. No necesitas `git init` — el historial ya está.
+
+---
+
 ## Ruta de 2 horas
 
 Sigue esta tabla en orden. Cada sección tiene un bloque de resumen al tope — solo lee ese bloque y continúa al siguiente. Si algo te genera curiosidad, el contenido extendido está en el mismo archivo más abajo.
@@ -65,4 +76,7 @@ La carpeta `examples/` tiene archivos listos para copiar:
 - `settings.json.example` — permisos comunes configurados
 - `hooks/` — hooks para formatear código, bloquear comandos, enviar notificaciones
 - `skills/` — skills para revisar código Python y correr tests
+- `agents/` — templates de agentes para tests y code review
+- `hooks/` — auto-formato, bloqueo de comandos peligrosos, notificaciones de escritorio
 - `profiles/` — templates de CLAUDE.md y settings.json para perfiles novice, intermediate y expert
+- `mcp/` — configuración de MCP (GitHub, PostgreSQL)

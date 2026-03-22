@@ -202,3 +202,7 @@ Alternativa: usar worktrees (sección 10) para tareas largas en contextos aislad
 ```
 
 Esto configura automáticamente el perfil de tu terminal para soportar `Shift+Enter` como nueva línea.
+
+---
+
+← [01 — Instalación](01-instalacion.md) | [03 — CLAUDE.md →](03-claude-md.md)

@@ -313,3 +313,7 @@ Para el demo, el ejercicio de GitHub MCP es el más accesible porque solo necesi
 - Lista de servidores oficiales: `@modelcontextprotocol` en npm
 - Directorio de servidores de la comunidad: github.com/modelcontextprotocol/servers
 - SDK para crear servidores propios: `pip install mcp`
+
+---
+
+← [09 — Perfiles](09-perfiles.md) | [11 — Avanzado →](11-avanzado.md)

@@ -297,3 +297,7 @@ Para equipos: el dashboard en platform.anthropic.com muestra uso agregado, costo
 - CLAUDE.md de este proyecto: patrones específicos para Python/FastAPI
 - `examples/` de este repo: configuraciones listas para copiar
 - Comunidad: github.com/anthropics/claude-code/discussions
+
+---
+
+← [10 — MCP](10-mcp.md) | [Inicio →](../README.md)

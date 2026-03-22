@@ -6,22 +6,63 @@
 >
 > **Comandos clave**: `/commit`, `git diff`, `git reset --hard HEAD`
 >
-> **Ejercicio rápido**: Antes de empezar, inicializa git en demo-app/ y corre los tests para ver el estado inicial.
+> **Ejercicio rápido**: Antes de empezar, clona el repo, crea una rama de práctica y corre los tests para ver el estado inicial.
+
+---
+
+## La demo-app — qué hay aquí
+
+Antes de los workflows, una vista rápida de lo que tiene `demo-app/`:
+
+```
+demo-app/
+├── app.py              ← punto de entrada FastAPI
+├── models.py           ← modelos Pydantic (con bugs intencionales)
+├── utils.py            ← utilidades (con bugs intencionales)
+├── routes/
+│   ├── users.py        ← CRUD de usuarios (con bugs)
+│   └── calc.py         ← endpoints de calculadora (con bugs)
+├── tests/
+│   └── test_app.py     ← tests (algunos pasan, otros fallan — es esperado)
+└── requirements.txt
+```
+
+La app tiene dos grupos de endpoints:
+- `GET/POST/PATCH/DELETE /users` — CRUD básico de usuarios en memoria
+- `POST /calc` — calculadora con operaciones suma, resta, multiplicación y división
+
+Los bugs están documentados en `demo-app/README.md`. No los leas antes de los workflows — el objetivo es descubrirlos con Claude.
 
 ---
 
 ## Setup previo
 
 ```bash
+# Clona el repo (si todavía no lo tienes)
+git clone <url-del-repo>
+cd claude-demo/
+
+# Crea una rama de práctica — master queda intacto
+git checkout -b practica
+
+# Instala dependencias
 cd demo-app/
+python -m venv .venv
+source .venv/bin/activate        # macOS / Linux / WSL
+# .venv\Scripts\activate         # Windows PowerShell
+
 pip install -r requirements.txt
-git init
-git add .
-git commit -m "chore: estado inicial con bugs"
+
 pytest  # deberían pasar algunos, fallar otros
 ```
 
-Ahora tienes un punto de restauración. Si algo sale mal: `git reset --hard HEAD`.
+Ahora tienes dos redes de seguridad:
+- `git reset --hard HEAD` — deshace los cambios del turno actual
+- `git checkout master` — vuelve al estado original sin importar cuánto hayas roto
+
+Desde aquí puedes pedirle cosas ambiciosas a Claude. Si algo sale muy mal, `git checkout master && git checkout -b practica` y empiezas de cero.
+
+> El `.venv` ya está en `.gitignore` — no se sube al repo.
 
 ---
 
@@ -201,154 +242,76 @@ Claude va a:
 
 ---
 
-## Workflow 6: El prompt con contexto rico — pipeline de datos en Airflow
+## Workflow 6: El prompt con contexto rico
 
-Este workflow no usa la demo-app. Su propósito es mostrar **cómo el contexto transforma la calidad del resultado** — el concepto de la sección 00 aplicado a un caso real complejo.
+Del doc 00: la calidad del resultado depende directamente de cuánta entropía tiene la distribución de probabilidad. Un prompt vago deja demasiadas variables abiertas — Claude tiene que adivinar, y adivina genérico.
 
-### El escenario
+Este workflow enseña **el principio**, no un caso de uso específico.
 
-Tienes que construir un DAG de Airflow que orqueste varios procesos de datos. Cada proceso corre en un pod de Kubernetes, ejecuta un `make` específico dentro de una imagen Docker, y el código Python usa pandas, scikit-learn, logging estructurado y conectores de Snowflake.
+### Las 5 preguntas antes de escribir un prompt complejo
 
-### Prompt sin contexto (resultado mediocre)
+Antes de escribir cualquier prompt que requiera código no trivial, respóndete estas:
 
-```
-"Crea un DAG de Airflow con KubernetesPodOperator"
-```
+1. **¿Qué existe que Claude no puede inferir?** → arquitectura, APIs internas, convenciones, decisiones de diseño
+2. **¿Qué NO quiero que genere?** → acotar el scope explícitamente evita trabajo innecesario
+3. **¿Cuál es el contrato de entrada/salida?** → tipos, esquemas, firmas de funciones, códigos de error
+4. **¿Qué restricciones técnicas hay?** → librerías específicas, patrones del proyecto, versiones
+5. **¿Qué estructura de archivos se espera?** → para que el output encaje sin mover nada
 
-Claude genera un DAG genérico con nombres de placeholder, sin entender tu arquitectura, tus convenciones de naming, cómo funciona tu imagen Docker, ni cómo se conecta Snowflake en tu stack.
-
----
-
-### Prompt con contexto rico (resultado usable)
-
-```
-Necesito que generes la estructura del código Python para un pipeline
-de datos — no el DAG, eso es solo contexto para que entiendas el flujo.
-
-## Contexto del DAG (no lo generes, solo úsalo para entender)
-
-El DAG de Airflow usa KubernetesPodOperator. Cada tarea del DAG
-llama a `make <proceso>` dentro de la imagen Docker
-`data-platform/pipelines:latest`. El Makefile mapea cada target
-a un comando como:
-  make feature_engineering → python main.py run feature_engineering
-  make model_training      → python main.py run model_training
-  make score               → python main.py run score
-
-## Lo que sí necesitas generar: la estructura del código Python
-
-### Entrypoint con Click
-
-`main.py` usa Click como CLI. Cada proceso es un subcomando:
-
-```python
-@cli.command()
-def feature_engineering(): ...
-
-@cli.command()
-def model_training(): ...
-
-@cli.command()
-def score(): ...
-```
-
-### Los 3 procesos — detalle por proceso
-
-**1. feature_engineering**
-- Lee tabla `RAW.EVENTOS_USUARIO` de Snowflake (esquema al final)
-- Aplica transformaciones con pandas:
-  - Pivotear eventos por tipo (columnas: login, purchase, view_item, add_to_cart)
-  - Calcular recency (días desde último evento), frequency (count total), monetary (suma de purchase_amount)
-  - Imputar nulos con mediana por segmento (columna `segment_id`)
-- Output: escribe `FEATURES.USER_FEATURES` en Snowflake (upsert por `user_id`)
-- Loggear: filas leídas, filas escritas, tiempo por transformación
-
-**2. model_training**
-- Lee `FEATURES.USER_FEATURES`
-- Entrena un RandomForestClassifier (scikit-learn) para predecir `will_churn`
-- Parámetros del modelo vienen de variables de entorno:
-  `N_ESTIMATORS`, `MAX_DEPTH`, `MIN_SAMPLES_LEAF` (con defaults)
-- Serializa el modelo con joblib a `/tmp/model.pkl`
-- Loggear: accuracy, precision, recall, feature importances top-10
-- El modelo NO se sube a ningún lado en este paso (el DAG maneja eso)
-
-**3. score**
-- Lee `FEATURES.USER_FEATURES` donde `scored_at IS NULL`
-- Carga `/tmp/model.pkl`
-- Genera predicciones y probabilidades
-- Escribe resultado en `PREDICTIONS.CHURN_SCORES`:
-  columnas: user_id, score, probability, model_version, scored_at
-- Loggear: N usuarios scored, distribución del score (buckets 0.0-0.2, etc.)
-
-### Conector de Snowflake
-
-Usamos una clase interna `SnowflakeConnector` que ya existe en
-`src/connectors/snowflake.py`. Así se usa:
-
-```python
-from src.connectors.snowflake import SnowflakeConnector
-
-with SnowflakeConnector() as conn:
-    df = conn.read_table("RAW.EVENTOS_USUARIO", filters={"fecha": ">= '2024-01-01'"})
-    conn.upsert(df, table="FEATURES.USER_FEATURES", key_cols=["user_id"])
-```
-
-Las credenciales las toma de variables de entorno:
-SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PASSWORD,
-SNOWFLAKE_WAREHOUSE, SNOWFLAKE_DATABASE, SNOWFLAKE_ROLE
-
-### Logging
-
-Usar el módulo `logging` estándar con este setup:
-- Logger por módulo: `logger = logging.getLogger(__name__)`
-- Formato: `%(asctime)s | %(name)s | %(levelname)s | %(message)s`
-- Level: INFO por default, DEBUG si env var `DEBUG=true`
-- Loggear siempre: inicio de proceso, filas leídas/escritas,
-  tiempo de cada etapa relevante, fin con resumen
-
-### Estructura de archivos que necesito
-
-src/
-├── main.py                    ← entrypoint Click
-├── connectors/
-│   └── snowflake.py           ← ya existe, no la generes
-├── processes/
-│   ├── feature_engineering.py
-│   ├── model_training.py
-│   └── score.py
-└── utils/
-    └── logging_config.py      ← setup del logger
-
-Genera el código completo de main.py, los 3 archivos de proceso,
-y logging_config.py. Usa type hints en todo. Sigue PEP 8.
-```
+Las preguntas que no puedas responder en 30 segundos son exactamente las que Claude tampoco puede inferir.
 
 ---
 
-### Por qué este prompt funciona
+### El mismo pedido, dos prompts
 
-Compara los dos prompts con el concepto de la sección 00:
+**Prompt vago:**
 
-| Elemento del prompt | Qué condiciona |
-|--------------------|----------------|
-| "el DAG es contexto, no lo generes" | Evita que Claude pierda tiempo en lo que no pides |
-| Estructura del Click CLI | Claude sabe exactamente la firma de cada función |
-| Detalle de cada proceso (fuente, transformación, destino) | Sin esto, Claude inventa nombres y lógica genérica |
-| Esquema del conector con ejemplo de uso | Claude usa tu API existente en lugar de inventar otra |
-| Estructura de archivos esperada | El output encaja en tu proyecto sin mover nada |
-| Logging específico (formato, level, qué loggear) | Claude no pone `print()` ni logging genérico |
+```
+"Agrega validación al endpoint de usuarios"
+```
 
-**El resultado**: código que puedes copiar directamente a tu repo con ajustes mínimos, en lugar de una estructura genérica que tienes que reescribir.
+Claude no sabe qué validar, en qué capa, con qué librería, qué código de error devolver, ni si debe crear archivos nuevos. El resultado es genérico y necesita 2-3 iteraciones.
 
-### El patrón general
+---
 
-Cuando tengas una tarea compleja, antes de escribir el prompt pregúntate:
+**Prompt rico** (con las 5 preguntas respondidas):
 
-1. **¿Qué contexto existe que Claude no puede inferir?** → incl. arquitectura, convenciones, APIs internas
-2. **¿Qué NO quieres que genere?** → díselo explícitamente
-3. **¿Cuál es el contrato de entrada/salida de cada pieza?** → fuentes de datos, esquemas, firmas de funciones
-4. **¿Qué restricciones técnicas hay?** → librerías específicas, versiones, patrones obligatorios
-5. **¿Cuál es la estructura de archivos esperada?** → para que el output encaje sin fricción
+```
+Quiero agregar validación al modelo UserCreate en models.py.
+
+Qué existe que no puedes inferir: el proyecto usa Pydantic v2 —
+toda validación va en el modelo, no en el route.
+
+Qué NO tocar: routes/users.py, utils.py, y los tests existentes.
+
+Contrato: UserCreate recibe {name, email, age, status}.
+Validar:
+- email: debe ser un email válido (usa EmailStr de pydantic)
+- age: entero entre 0 y 120
+- status: solo "active" o "inactive"
+Los errores de validación deben devolver 422 automáticamente
+(Pydantic lo maneja solo, no agregues código extra).
+
+Restricciones: type hints en todo, sigue el estilo de models.py.
+
+Archivos a modificar: solo models.py.
+```
+
+Claude va directamente a `models.py`, agrega los validators correctos con `EmailStr`, `Annotated` y `Literal`, y no toca nada más.
+
+---
+
+### Por qué funciona — mapeado a las 5 preguntas
+
+| Pregunta | Lo que evita si no la respondes |
+|----------|---------------------------------|
+| Qué existe que Claude no puede inferir | Que invente convenciones o use una librería diferente |
+| Qué NO generar | Que toque código fuera del scope y rompa algo |
+| Contrato de entrada/salida | Que adivine tipos, valores permitidos o comportamiento de error |
+| Restricciones técnicas | Que use patrones que no están en el proyecto |
+| Estructura de archivos | Que cree archivos donde no deben estar |
+
+**El resultado**: código que puedes aplicar directamente, en lugar de una propuesta genérica que tienes que reescribir.
 
 Más contexto = distribución de probabilidad más concentrada = resultado más preciso.
 
@@ -411,3 +374,7 @@ sesiones."
 ```
 
 O mejor: refactoriza primero para separar en archivos más pequeños.
+
+---
+
+← [04 — Permisos](04-permisos.md) | [06 — Skills →](06-skills.md)
