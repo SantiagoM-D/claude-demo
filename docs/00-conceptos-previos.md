@@ -134,13 +134,13 @@ Con git:
 confianza → prompts ambiciosos → resultados mejores → commits frecuentes
 ```
 
-### Ejemplo práctico con la demo-app
+### Ejemplo práctico
 
 En la sección de [Workflows](05-workflows.md) vas a hacer esto:
-1. `git init` en `demo-app/`
-2. Pedirle a Claude que "arregle todos los bugs y refactorice"
-3. `git diff` para ver qué hizo
-4. Decidir si apruebas o no
+1. Pedirle a Claude que agregue una función a `scratch.py`
+2. Rechazar la primera propuesta
+3. Agregar reglas al CLAUDE.md y repetir el mismo prompt
+4. `git diff` para ver exactamente qué cambió entre las dos versiones
 
 El punto es que puedes pedirle cosas ambiciosas porque el costo del error es revertible.
 

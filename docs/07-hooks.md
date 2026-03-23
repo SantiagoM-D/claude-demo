@@ -264,7 +264,7 @@ Los hooks van en `settings.json` — cada nivel tiene sus propios hooks:
 
 ## Pruébalo ahora
 
-1. **Instala el hook de auto-formato**: Copia el contenido de `examples/hooks/auto-format.json` a la sección `"hooks"` de `.claude/settings.json`. Pídele a Claude que modifique cualquier `.py` de la demo-app — el archivo debería formatearse automáticamente después de la edición.
+1. **Instala el hook de auto-formato**: Copia el contenido de `examples/hooks/auto-format.json` a la sección `"hooks"` de `.claude/settings.json`. Pídele a Claude que modifique `scratch.py` — el archivo debería formatearse automáticamente después de la edición.
 
 2. **Instala el hook de notificaciones**: Copia `examples/hooks/notify.sh` al proyecto y configura el hook `Notification` en tu `~/.claude/settings.json` global (ver `examples/hooks/notify.sh` para las instrucciones). Pídele a Claude una tarea que tarde unos segundos y observa la notificación de escritorio.
 

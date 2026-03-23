@@ -274,7 +274,7 @@ En tu CLAUDE.md del proyecto puedes importar tu configuración personal:
 
 ## Pruébalo ahora
 
-1. **Genera el CLAUDE.md del proyecto**: En `demo-app/`, corre `/init`. Revisa el resultado — ¿capturó el stack y los comandos correctamente? Agrega una regla que no generó automáticamente.
+1. **Genera el CLAUDE.md del proyecto**: En la raíz del repo, corre `/init`. Revisa el resultado — ¿capturó los comandos y el estilo correctamente? Agrega una regla que no generó automáticamente.
 
 2. **Crea tu CLAUDE.md global**: Copia `examples/profiles/novice.CLAUDE.md` (o el perfil que corresponda a tu nivel) a `~/.claude/CLAUDE.md`. Abre una nueva sesión y compara el tono de las respuestas.
 

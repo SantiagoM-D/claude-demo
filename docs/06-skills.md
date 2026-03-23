@@ -6,7 +6,7 @@
 >
 > **Comandos clave**: `/skills`, `/simplify`, `/review`
 >
-> **Ejercicio rápido**: Corre `/skills` para ver las skills disponibles. Luego prueba `/simplify` en un archivo de la demo-app.
+> **Ejercicio rápido**: Corre `/skills` para ver las skills disponibles. Luego prueba `/simplify` en `scratch.py`.
 
 ---
 
@@ -191,11 +191,11 @@ cp examples/skills/*.md .claude/skills/
    mkdir -p .claude/skills
    cp examples/skills/*.md .claude/skills/
    ```
-   Luego usa `/python-review` en `demo-app/utils.py`.
+   Luego usa `/python-review` en `scratch.py`.
 
 2. **Crea tu primera skill**: Crea `.claude/skills/check-types.md` con instrucciones para correr `mypy` en el proyecto y reportar solo los errores de tipo. Pruébala con `/check-types`.
 
-3. **Skill global personal**: Copia `examples/profiles/global-skill-explain-code.md` a `~/.claude/skills/explain-code.md`. Abre cualquier archivo de la demo-app y usa `/explain-code` para que Claude te lo explique.
+3. **Skill global personal**: Copia `examples/profiles/global-skill-explain-code.md` a `~/.claude/skills/explain-code.md`. Abre `scratch.py` y usa `/explain-code` para que Claude te lo explique.
 
 ---
 
