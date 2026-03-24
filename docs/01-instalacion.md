@@ -111,14 +111,15 @@ claude -p "resume qué hace este proyecto"
 
 Claude Code no es solo el CLI de terminal:
 
-| Superficie | Cómo acceder |
-|-----------|--------------|
-| VS Code | Extensión "Claude Code" en el marketplace |
-| JetBrains | Plugin en JetBrains Marketplace |
-| Web | claude.ai/code (requiere suscripción) |
-| Desktop App | Descarga desde claude.ai |
+| Superficie | Qué es |
+|-----------|--------|
+| **VS Code** | Extensión nativa con panel visual: revisás el plan antes de aprobar, ves los diffs inline, usás `@archivo` directamente desde el editor |
+| **JetBrains** *(beta)* | Plugin para IntelliJ, PyCharm, WebStorm y el resto de la familia. Requiere tener el CLI instalado — el plugin es una interfaz sobre el mismo motor |
+| **Remote Control** | Continuás una sesión activa desde cualquier navegador o celular. La sesión sigue corriendo en tu máquina — vos solo la controlás de forma remota |
+| **GitHub Actions / CI** | Claude Code corre en pipelines de CI sin interfaz humana, con `bypassPermissions` y una lista explícita de herramientas permitidas |
+| **Desktop App** | Acceso desde la app de escritorio de Claude, con integración a archivos locales |
 
-Para este demo usamos el CLI de terminal — es la superficie más completa y portable.
+Para este demo usamos el CLI de terminal — es la superficie más completa y la que funciona igual en todos los entornos.
 
 ---
 
@@ -134,47 +135,32 @@ claude update
 
 ## Deep Dive
 
-### Instalación en entornos sin internet
+### Cuentas y sesiones
 
 ```bash
-# Descarga el binario directamente
-curl -fsSL https://claude.ai/install.sh -o install.sh
-# Inspecciona el script antes de correrlo
-cat install.sh
-# Instala
-bash install.sh
-```
+# Login — abre el navegador para autenticarte
+claude auth login
 
-### Múltiples cuentas
+# Ver con qué cuenta estás conectado
+claude auth status
 
-Si necesitas alternar entre una cuenta personal y una de trabajo:
+# Logout
+claude auth logout
 
-```bash
-# Perfil de trabajo
+# Múltiples perfiles (personal y trabajo en la misma máquina)
 claude auth login --profile work
-
-# Cambiar de perfil
-claude --profile work
+claude --profile work   # abre Claude con ese perfil
 ```
 
-### Variables de entorno
+### Continuar una sesión desde otro dispositivo
 
-```bash
-# API key directamente (sin login interactivo)
-export ANTHROPIC_API_KEY=sk-ant-...
-claude
+Si tenés una sesión activa en tu máquina y querés seguir desde el celular o una pestaña del navegador, Remote Control te conecta sin interrumpir lo que está corriendo:
 
-# Forzar un modelo específico
-export CLAUDE_MODEL=claude-opus-4-6
-claude
-```
+1. En la sesión activa: `/remote` — genera un link
+2. Abrís el link desde cualquier navegador o la app mobile de Claude
+3. La sesión sigue corriendo en tu máquina — vos la controlás de forma remota
 
-### Integración con herramientas de terminal
-
-Claude Code funciona bien con:
-- `tmux` — múltiples sesiones en paralelo
-- `zsh` / `fish` — autocomplete nativo
-- Terminal multiplexers — ver worktrees en sección 10
+Útil para revisar el progreso de una tarea larga sin estar en la computadora.
 
 ---
 

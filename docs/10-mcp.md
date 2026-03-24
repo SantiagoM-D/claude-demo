@@ -41,7 +41,7 @@ El servidor MCP puede ser:
 
 ## Configuración
 
-Los servidores MCP se configuran en `.claude/mcp.json` (proyecto) o `~/.claude/mcp.json` (global):
+Los servidores MCP se configuran en `.mcp.json` (proyecto) o `~/.claude.json` (global):
 
 ```json
 {

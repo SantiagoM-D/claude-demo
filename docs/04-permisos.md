@@ -95,12 +95,11 @@ Claude quiere ejecutar:
 
 ¿Permitir?
   [y] Sí, una vez
-  [a] Sí, no volver a preguntar (guarda la regla)
+  [a] Sí, no volver a preguntar (guarda la regla allow)
   [n] No
-  [d] No, nunca (guarda regla deny)
 ```
 
-La opción `a` es la más útil — después de aprobar un tipo de comando varias veces, tiene sentido guardarlo para no ser interrumpido.
+La opción `a` es la más útil — guarda la regla permanentemente para ese comando en este proyecto. Para guardar reglas deny, editá `.claude/settings.json` directamente o usá `/permissions`.
 
 ---
 
@@ -216,20 +215,20 @@ Esto usa mecanismos del OS (seccomp en Linux, sandbox en macOS) para limitar el 
 }
 ```
 
-### Modo `dontAsk` para automatización
+### Modo `bypassPermissions` para automatización
 
 Para pipelines de CI/CD donde no hay un humano aprobando:
 
 ```json
 {
   "permissions": {
-    "defaultMode": "dontAsk",
+    "defaultMode": "bypassPermissions",
     "allow": ["Read", "Bash(pytest *)", "Bash(git *)"]
   }
 }
 ```
 
-Con `dontAsk`, Claude solo puede hacer lo que está explícitamente en `allow`. Todo lo demás se deniega silenciosamente.
+Con `bypassPermissions`, Claude ejecuta sin prompts de confirmación. Úsalo solo en entornos aislados (contenedores, CI) — nunca en tu máquina local.
 
 ### Auditar qué permisos están activos
 

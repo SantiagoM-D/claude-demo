@@ -4,10 +4,10 @@ Bienvenido al repositorio de demo para dominar Claude Code. Este repo tiene todo
 
 ## Qué hay aquí
 
-| Carpeta | Qué es |
-|---------|--------|
+| Carpeta / archivo | Qué es |
+|-------------------|--------|
 | `docs/` | Guía completa organizada en secciones con capas de profundidad |
-| `demo-app/` | FastAPI app con bugs intencionales para practicar los ejercicios |
+| `scratch.py` | Archivo base para los ejercicios del taller |
 | `examples/` | Configuraciones listas para copiar: hooks, skills, settings |
 
 ---
@@ -19,7 +19,7 @@ git clone <url-del-repo>
 cd claude-demo/
 ```
 
-Eso es todo. El repo ya incluye la `demo-app/` y los `examples/`. No necesitas `git init` — el historial ya está.
+Eso es todo. El repo ya incluye `scratch.py` y los `examples/`. No necesitas `git init` — el historial ya está.
 
 ---
 
@@ -34,13 +34,13 @@ Sigue esta tabla en orden. Cada sección tiene un bloque de resumen al tope — 
 | 2 | Comandos y atajos | ~10 min | 0:25 | Los slash commands más usados (`/clear`, `/commit`, `/compact`). Atajos de teclado esenciales. Prefijos `!` y `@`. | [02 — Comandos](docs/02-comandos.md) |
 | 3 | CLAUDE.md | ~10 min | 0:35 | Escribir instrucciones permanentes para el proyecto. Generar un CLAUDE.md con `/init`. El sistema de auto-memory. | [03 — CLAUDE.md](docs/03-claude-md.md) |
 | 4 | Permisos | ~10 min | 0:45 | Modos de ejecución (plan, auto-accept, default). Reglas allow/deny. Qué compartir en equipo vs. configurar localmente. | [04 — Permisos](docs/04-permisos.md) |
-| 5 | Workflows | ~30 min | 1:15 | Bug fixing, refactoring, generación de tests y code review con la demo-app. El arte del prompt con contexto rico — ejemplo real con pipeline de datos. | [05 — Workflows](docs/05-workflows.md) |
-| 6 | Skills | ~10 min | 1:25 | Crear comandos reutilizables con `/nombre`. Encapsular workflows de equipo en archivos `.md`. | [06 — Skills](docs/06-skills.md) |
-| 7 | Hooks | ~10 min | 1:35 | Automatización determinista: formatear código, bloquear comandos peligrosos, notificaciones. Exit codes para controlar el flujo. | [07 — Hooks](docs/07-hooks.md) |
-| 8 | Agentes | ~10 min | 1:45 | Delegar tareas a subagentes especializados. Crear agentes custom. Trabajo paralelo con worktree isolation. | [08 — Agentes](docs/08-agentes.md) |
-| 9 | Perfiles | ~10 min | 1:55 | Cómo todas las capas de configuración se combinan para crear tu perfil de interacción. Templates para novice, intermediate y expert. | [09 — Perfiles](docs/09-perfiles.md) |
-| 10 | MCP | ~10 min | 2:05 | Conectar Claude a GitHub, bases de datos, Slack. Instalar servidores MCP. Crear un servidor propio para herramientas internas. | [10 — MCP](docs/10-mcp.md) |
-| 11 | Avanzado | ~10 min | 2:15 | Worktrees para trabajo paralelo sin conflictos. Gestión del contexto en sesiones largas. Configuración avanzada de settings. | [11 — Avanzado](docs/11-avanzado.md) |
+| 5 | Workflows | ~15 min | 1:00 | Ver en acción cómo el CLAUDE.md condiciona el código generado. Configurar y probar reglas allow/deny sobre un archivo mínimo. | [05 — Workflows](docs/05-workflows.md) |
+| 6 | Skills | ~10 min | 1:10 | Crear comandos reutilizables con `/nombre`. Encapsular workflows de equipo en archivos `.md`. | [06 — Skills](docs/06-skills.md) |
+| 7 | Hooks | ~10 min | 1:20 | Automatización determinista: formatear código, bloquear comandos peligrosos, notificaciones. Exit codes para controlar el flujo. | [07 — Hooks](docs/07-hooks.md) |
+| 8 | Agentes | ~10 min | 1:30 | Delegar tareas a subagentes especializados. Crear agentes custom. Trabajo paralelo con worktree isolation. | [08 — Agentes](docs/08-agentes.md) |
+| 9 | Perfiles | ~10 min | 1:40 | Cómo todas las capas de configuración se combinan para crear tu perfil de interacción. Templates para novice, intermediate y expert. | [09 — Perfiles](docs/09-perfiles.md) |
+| 10 | MCP | ~10 min | 1:50 | Conectar Claude a GitHub, bases de datos, Slack. Instalar servidores MCP. Crear un servidor propio para herramientas internas. | [10 — MCP](docs/10-mcp.md) |
+| 11 | Avanzado | ~10 min | 2:00 | Worktrees para trabajo paralelo sin conflictos. Gestión del contexto en sesiones largas. Configuración avanzada de settings. | [11 — Avanzado](docs/11-avanzado.md) |
 
 ---
 
@@ -53,19 +53,6 @@ Sigue esta tabla en orden. Cada sección tiene un bloque de resumen al tope — 
 **Quiero conectar APIs externas** → Lee [04 — Permisos](docs/04-permisos.md) → [10 — MCP](docs/10-mcp.md)
 
 **Quiero entender la teoría primero** → [00 — Conceptos previos](docs/00-conceptos-previos.md) (no te saltes esto)
-
----
-
-## La demo-app
-
-La carpeta `demo-app/` tiene una API FastAPI funcional con bugs intencionales. Se usa en la sección de workflows para practicar:
-- Bug fixing
-- Refactoring
-- Generación de tests
-- Code review con subagentes
-- Hooks de formateo automático
-
-Ver [demo-app/README.md](demo-app/README.md) para instrucciones de setup.
 
 ---
 

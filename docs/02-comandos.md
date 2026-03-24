@@ -2,9 +2,9 @@
 
 > **Ruta 2h** | Tiempo: ~10 min | Anterior: [01 — Instalación](01-instalacion.md) | Siguiente: [03 — CLAUDE.md](03-claude-md.md)
 >
-> **Lo esencial**: Los slash commands son el panel de control de Claude Code. Los más usados: `/help`, `/clear`, `/compact`, `/commit`. Los atajos de teclado más importantes: `Ctrl+C` (cancelar), `Ctrl+O` (ver razonamiento), `Shift+Tab` (cambiar modo de permisos).
+> **Lo esencial**: Los slash commands son el panel de control de Claude Code. Los más usados: `/help`, `/clear`, `/compact`. Los atajos de teclado más importantes: `Ctrl+C` (cancelar), `Ctrl+O` (ver razonamiento), `Shift+Tab` (cambiar modo de permisos).
 >
-> **Comandos clave**: `/help`, `/clear`, `/commit`, `/model`, `Ctrl+O`, `Shift+Tab`
+> **Comandos clave**: `/help`, `/clear`, `/compact`, `/model`, `Ctrl+O`, `Shift+Tab`
 >
 > **Ejercicio rápido**: Corre `claude`, escribe `/help` y explora qué comandos hay disponibles.
 
@@ -60,9 +60,7 @@ Por defecto `/config` escribe en el global (`~/.claude/`). Para moverlo al proye
 
 | Comando | Qué hace |
 |---------|----------|
-| `/commit` | Genera y ejecuta un git commit con mensaje automático |
 | `/init` | Genera un CLAUDE.md analizando el proyecto actual |
-| `/review` | Revisión de código con subagente — comando nativo de Claude Code, sus instrucciones internas no son visibles ni editables. Si necesitas controlar exactamente qué revisa y cómo, crea una skill propia (ver [06 — Skills](06-skills.md)) |
 
 ### Información
 

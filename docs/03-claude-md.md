@@ -24,11 +24,14 @@ La diferencia con simplemente escribir instrucciones en cada prompt: `CLAUDE.md`
 |-----------|---------|------------|--------------|
 | `~/.claude/CLAUDE.md` | Todos tus proyectos | **Quién eres tú** — tu nivel, estilo de comunicación, preferencias personales | Personal, no se comparte |
 | `.claude/CLAUDE.md` o `./CLAUDE.md` | Solo este proyecto | **Qué es este repo** — stack, convenciones, comandos | Se comparte vía git con el equipo |
+| `mis-preferencias.md` (cualquier nombre) | Solo este proyecto | **Tus preferencias en este repo** — overrides personales que no querés compartir | En `.gitignore`, referenciado con `@` |
 | `~/.claude/rules/*.md` | Todos tus proyectos | Reglas globales con scope por tipo de archivo | Personal, no se comparte |
 | `.claude/rules/*.md` | Solo este proyecto | Reglas del proyecto con scope por ruta | Se comparte vía git |
 | Política administrada (enterprise) | Toda la organización | Restricciones que no se pueden sobreescribir | Controlado por admin |
 
 Claude carga en cascada: política → global → proyecto. El más específico gana.
+
+Para preferencias personales ligadas a un proyecto específico: creá un archivo con cualquier nombre (ej. `mis-preferencias.md`), agregalo al `.gitignore`, y referencialó con `@mis-preferencias.md` en el `CLAUDE.md` del proyecto. Cada dev crea el suyo; el equipo solo versiona el import.
 
 **El global es tu perfil base.** Lo que defines en `~/.claude/CLAUDE.md` viaja contigo a cualquier proyecto. Es el lugar para decirle a Claude cómo comunicarse contigo.
 
@@ -167,6 +170,8 @@ paths:
 
 Las reglas sin `paths` aplican siempre. Las reglas con `paths` solo cargan cuando Claude lee archivos que coinciden.
 
+**Cuándo se activan:** las reglas con `paths` se cargan cuando Claude **lee** un archivo que coincide — no cuando ejecuta comandos sobre él. Si pedís `"corré script.py"`, Claude va directo a Bash sin leer el archivo y la rule nunca se activa. Funcionan bien para editar, explicar o refactorizar, donde Claude sí lee el archivo antes de actuar.
+
 ### Reglas globales (~/.claude/rules/)
 
 El mismo sistema existe a nivel global. La diferencia clave respecto a `~/.claude/CLAUDE.md`: las reglas son **lazy-loaded** — solo se cargan cuando Claude toca un archivo que coincide con el `paths`. Esto las hace útiles para instrucciones que aplican a ciertos tipos de archivo en *cualquier proyecto*, sin consumir contexto cuando no son relevantes.
@@ -262,13 +267,23 @@ Para desactivar la auto-memory:
 
 ### Importar archivos de instrucciones personales
 
-En tu CLAUDE.md del proyecto puedes importar tu configuración personal:
+Hay dos patrones según si tus preferencias son iguales en todos los proyectos o específicas de este repo:
+
+**Global** — preferencias que usás siempre, en cualquier proyecto:
 
 ```markdown
 @~/.claude/my-preferences.md
 ```
 
-Útil para equipos: el CLAUDE.md del repo tiene las reglas compartidas, y cada dev tiene sus preferencias personales en su global.
+El archivo vive en `~/.claude/` (tu home, nunca en el repo). Lo importás desde el `CLAUDE.md` de cada proyecto donde lo necesités.
+
+**Por proyecto** — preferencias tuyas para este repo en particular, sin compartirlas con el equipo:
+
+```markdown
+@mis-preferencias.md
+```
+
+El archivo vive en la raíz del proyecto y está en `.gitignore`. Cada dev crea el suyo; el equipo solo versiona el `@` en el `CLAUDE.md`.
 
 ---
 
@@ -278,7 +293,20 @@ En tu CLAUDE.md del proyecto puedes importar tu configuración personal:
 
 2. **Crea tu CLAUDE.md global**: Copia `examples/profiles/novice.CLAUDE.md` (o el perfil que corresponda a tu nivel) a `~/.claude/CLAUDE.md`. Abre una nueva sesión y compara el tono de las respuestas.
 
-3. **Prueba una regla con scope**: Crea `.claude/rules/tests.md` con frontmatter `paths: ["tests/**"]` y la instrucción: "Al modificar tests, siempre usa `pytest-asyncio` y nunca `unittest`". Pídele a Claude que genere un test y observa si aplica la regla.
+3. **Prueba una regla con scope**: Crea `.claude/rules/scratch.md` con este contenido:
+
+   ```markdown
+   ---
+   paths:
+     - "scratch.py"
+   ---
+
+   Antes de editar este archivo, mostrá un diff de los cambios propuestos y pedí confirmación (pon un emoticón).
+   ```
+
+   Pedile a Claude: *"agregá una función que multiplique dos números en scratch.py"*. Claude va a leer el archivo (la rule se activa), mostrar el diff y esperar tu aprobación antes de modificarlo. Borrá el archivo y repetí — esta vez edita directo sin preguntar.
+
+   **Cuándo tiene sentido:** usá rules con `paths` para tareas donde Claude trabaja con el contenido del archivo — editar, explicar, refactorizar. Para ejecutar un archivo, Claude no lo lee, así que la rule no aplica.
 
 ---
 

@@ -253,16 +253,6 @@ maxTurns: 5              # máximo 5 iteraciones
 
 Útil para subagentes de análisis donde no quieres que modifiquen nada accidentalmente.
 
-### Subagentes con memoria persistente
-
-```yaml
----
-persistentMemory: true
----
-```
-
-El subagente acumula notas entre invocaciones — aprende de cada sesión que tiene.
-
 ### Debugging de subagentes
 
 Con `Ctrl+O` (verbose mode) puedes ver cuándo Claude lanza subagentes y qué les comunica. Es la forma de entender qué está pasando internamente.

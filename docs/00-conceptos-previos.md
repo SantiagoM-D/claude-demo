@@ -75,54 +75,40 @@ Cuando algo no funciona bien, la primera pregunta es: ¿qué le falta al context
 
 Muchos usuarios nuevos de Claude Code tienden a microgestionar: piden cambios pequeños, revisan antes de cada acción, desconfían de dejar que Claude trabaje de forma más autónoma.
 
-La paradoja es que **darle más autonomía a Claude es más seguro cuando usas git correctamente**, no más peligroso.
+La paradoja es que **darle más autonomía a Claude es más seguro cuando usas git correctamente**, no más peligroso. Git convierte cada error en algo reversible — y eso cambia cómo le pedís las cosas.
 
-### Git hace todo reversible
+### Dónde ver esto en VSCode
 
-```bash
-# Ver exactamente qué cambió Claude
-git diff
+Si ya usás VSCode, tenés dos herramientas listas para seguir lo que hace Claude:
 
-# Ver el historial de lo que hizo
-git log --oneline
+- **Source Control** (ícono de rama en la barra lateral) — muestra los archivos modificados y el diff de cada uno. Suficiente para el 90% de los casos.
+- **[Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph)** (extensión) — visualiza el historial como árbol. Útil para ver ramas y decidir si mergear o descartar.
 
-# Deshacer los últimos cambios si algo salió mal
-git checkout -- .
+### Dos flujos según el riesgo del cambio
 
-# Volver a un estado anterior específico
-git reset --hard HEAD~1
-```
-
-Esto significa que el costo de un error de Claude es casi cero: `git reset --hard` y vuelves al estado anterior. El costo de microgestionar es alto: tiempo, fricción, prompts tímidos que producen resultados mediocres.
-
-### El flujo recomendado
+**Flujo controlado** — para cambios sobre código que ya funciona:
 
 ```
-1. git init (o trabajar en una rama)
-2. Claude trabaja con autonomía
-3. git diff — revisas qué hizo
-4. git add + git commit si apruebas
-5. Repite
+Claude hace cambios
+    → Source Control: revisás el diff archivo por archivo
+    → Aprobás → commit (punto de restauración)
+    → Repite
 ```
 
-Commits frecuentes y pequeños son mejores que commits grandes. Cada commit es un punto de restauración.
+Cada commit es un checkpoint. Si algo sale mal después, volvés a ese punto.
 
-### Git como herramienta de observabilidad
+---
 
-Además de ser un mecanismo de rollback, git te dice exactamente qué hizo Claude:
+**Flujo libre** — para explorar algo ambicioso o incierto:
 
-```bash
-# Qué archivos tocó
-git diff --name-only
-
-# Cuántas líneas cambió y dónde
-git diff --stat
-
-# El diff completo para review
-git diff
+```
+Nueva rama
+    → Claude trabaja con autonomía total
+    → Revisás el resultado completo
+    → Merge si te convence / descartás la rama si no
 ```
 
-Esto es importante en contextos donde necesitas auditar los cambios antes de hacer merge.
+El costo de descartar una rama es cero. Esto te permite pedirle a Claude cosas que no pedirías si estuvieras trabajando directo en `main`.
 
 ### El cambio mental
 
@@ -140,42 +126,42 @@ En la sección de [Workflows](05-workflows.md) vas a hacer esto:
 1. Pedirle a Claude que agregue una función a `scratch.py`
 2. Rechazar la primera propuesta
 3. Agregar reglas al CLAUDE.md y repetir el mismo prompt
-4. `git diff` para ver exactamente qué cambió entre las dos versiones
+4. Ver en Source Control exactamente qué cambió entre las dos versiones
 
-El punto es que puedes pedirle cosas ambiciosas porque el costo del error es revertible.
+El punto es que podés pedirle cosas ambiciosas porque el costo del error es revertible.
 
 ---
 
 ## 3. Checkpoints — deshacer sin commit
 
-Además de git, Claude Code tiene su propio sistema de puntos de restauración:
+Claude guarda automáticamente un snapshot antes de cada conjunto de cambios. Es independiente de git — no necesitás haber hecho commit para poder revertir.
 
-### Qué son
+### Probalo ahora
 
-Antes de cada conjunto de cambios, Claude guarda automáticamente un snapshot del estado de los archivos. Si el resultado no te gusta, puedes volver al estado anterior sin necesidad de haber hecho commit:
+```
+Prompt: "Borrá todo el contenido de scratch.py y reemplazalo
+con un print('hola mundo')"
+```
 
-```bash
-# Deshacer hasta el último punto de restauración
+Claude lo hace. `scratch.py` quedó destruido. Ahora:
+
+```
 /rewind
 ```
 
-También puedes usar `Esc+Esc` como atajo de teclado para retroceder en la conversación.
+El archivo vuelve al estado anterior. Git no se enteró de nada — no hay commit, no hay diff, el checkpoint es interno de Claude Code.
 
-### Cuándo usarlo
+`Esc+Esc` hace lo mismo como atajo de teclado.
 
-- Claude hizo cambios que no te convencen y quieres empezar de nuevo
-- Interrumpiste a Claude en medio de un cambio y el archivo quedó a medias
-- Probaste un approach diferente y quieres revertir rápido
+### Cuándo usarlo vs. git
 
-### La distinción con git
+| Situación | Herramienta |
+|-----------|-------------|
+| Claude acaba de hacer algo que no te gusta | `/rewind` |
+| Interrumpiste a Claude y el archivo quedó a medias | `/rewind` |
+| Querés volver a un commit anterior del historial | Source Control → revert |
 
-| Herramienta | Para qué |
-|-------------|----------|
-| `/rewind` | Deshacer cambios del turno actual, incluso sin commit |
-| `git reset --hard HEAD` | Volver al último commit — descarta todo lo no commiteado |
-| `git reset --hard HEAD~1` | Deshacer el último commit y sus cambios |
-
-**Regla práctica**: `/rewind` para deshacer lo que acaba de hacer Claude en esta sesión → `git reset --hard` para volver a un commit específico del historial.
+**La distinción clave**: `/rewind` deshace lo que Claude hizo en *esta sesión*, sin importar si commiteaste o no. Git opera sobre el historial de commits.
 
 ---
 
@@ -199,7 +185,7 @@ Para entender más en profundidad cómo funciona la atención y el condicionamie
 
 - El concepto de "AI-assisted git workflow" está evolucionando rápido
 - Herramientas como worktrees (sección 10) permiten que múltiples sesiones de Claude trabajen en paralelo sin conflictos
-- El `/commit` de Claude genera mensajes de commit automáticamente basados en el diff — útil para mantener historial descriptivo
+- Pedirle a Claude que genere el mensaje de commit ("commiteá los cambios con un mensaje descriptivo") produce mejores mensajes que escribirlos manualmente — y mantiene el historial legible
 
 ---
 

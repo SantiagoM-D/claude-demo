@@ -1,6 +1,8 @@
 # ─── Claude Code ──────────────────────────────────────────────
 # Configuración personal (permisos, hooks locales, modelo preferido)
 .claude/settings.local.json
+# Preferencias personales del proyecto (cada dev tiene las suyas, nombre libre)
+mis-preferencias.md
 # Worktrees temporales
 .claude/worktrees/
 # Auto-memory (notas privadas de Claude sobre tu uso)

@@ -4,9 +4,9 @@
 >
 > **Lo esencial**: Las skills son comandos personalizados que puedes invocar con `/nombre-skill`. Son archivos Markdown en `.claude/skills/`. Piénsalas como macros de prompt — encapsulan un workflow repetitivo para reutilizarlo.
 >
-> **Comandos clave**: `/skills`, `/simplify`, `/review`
+> **Comandos clave**: `/skills`
 >
-> **Ejercicio rápido**: Corre `/skills` para ver las skills disponibles. Luego prueba `/simplify` en `scratch.py`.
+> **Ejercicio rápido**: Corre `/skills` para ver las skills disponibles en tu sesión.
 
 ---
 
@@ -21,26 +21,32 @@ Son útiles para:
 
 ---
 
-## Skills integradas
+## Skills vs. prompts directos
 
-| Skill | Qué hace |
-|-------|----------|
-| `/simplify` | Analiza el código cambiado buscando oportunidades de simplificación y las implementa |
-| `/review` | Code review con subagente especializado |
-| `/commit` | Genera y ejecuta un commit con mensaje descriptivo |
-| `/init` | Genera CLAUDE.md analizando el proyecto |
+Antes de crear una skill, vale preguntarse: ¿por qué no simplemente pedírselo a Claude?
+
+```
+"Simplificá el código de scratch.py buscando oportunidades de reducir complejidad"
+"Hacé un code review de los cambios actuales"
+"Generá un mensaje de commit descriptivo para los cambios staged y commiteá"
+```
+
+Funciona. La diferencia con una skill es **repetibilidad y consistencia**: una skill encapsula exactamente cómo querés que se haga — qué criterios usar, qué formato, qué no tocar. Cuando lo escribís una vez en un archivo, el equipo entero puede invocar `/python-review` y obtener siempre el mismo tipo de revisión.
 
 ---
 
 ## Crear una skill
 
-Crea el archivo en `.claude/skills/`:
+Crea una carpeta por skill con un archivo `SKILL.md` adentro:
 
 ```
 .claude/
 └── skills/
-    └── python-review.md
+    └── python-review/
+        └── SKILL.md
 ```
+
+El nombre de la carpeta es el comando. `/python-review` carga `.claude/skills/python-review/SKILL.md`.
 
 ### Estructura básica
 
@@ -61,15 +67,36 @@ Presenta los resultados en orden de severidad: errores primero,
 luego warnings, luego sugerencias.
 ```
 
-Ahora puedes usar `/python-review` en cualquier sesión dentro del proyecto.
+Guardá como `.claude/skills/python-review/SKILL.md`. Ahora podés usar `/python-review` en cualquier sesión dentro del proyecto.
 
 ### Frontmatter disponible
 
 ```yaml
 ---
-description: "Descripción de qué hace esta skill"
-tools: ["Bash", "Read", "Edit"]   # restricción de herramientas
-visibility: "internal"             # quién puede invocarla
+description: "Descripción breve — aparece en /skills y en sugerencias de Claude"
+
+tools: ["Bash", "Read", "Edit"]
+# Herramientas disponibles para restringir:
+#   Archivos  → Read, Edit, Write, Glob, Grep
+#   Terminal  → Bash
+#   Web       → WebFetch, WebSearch
+#   Agentes   → Agent
+# Si omitís tools, la skill puede usar todas las herramientas habilitadas en el proyecto.
+# Buena práctica: declarar solo las necesarias — reduce el riesgo de efectos no deseados.
+
+visibility: "public"
+# Opciones:
+#   "public"   → aparece en /skills y Claude puede sugerirla automáticamente
+#                según el description cuando coincide con lo que pedís
+#   "internal" → no aparece en /skills, solo invocable escribiendo /nombre-skill
+#                directamente. Útil para skills de uso técnico o interno del equipo.
+
+isolation: false
+# true  → la skill corre en un contexto aislado: no ve el historial de la sesión,
+#          no contamina el contexto principal. Útil para análisis pesados o skills
+#          que no deben depender del estado actual de la conversación.
+# false → (default) comparte el contexto de la sesión. La skill puede ver lo que
+#          ya se habló y usar esa información.
 ---
 ```
 
@@ -79,14 +106,14 @@ visibility: "internal"             # quién puede invocarla
 
 | Ubicación | Alcance | Qué tiene sentido aquí |
 |-----------|---------|----------------------|
-| `~/.claude/skills/` | Todos tus proyectos | Skills personales que usas siempre: explicar código, resumir PRs, plantillas de commit |
-| `.claude/skills/` | Este proyecto (compartido con equipo) | Standards del equipo: python-review, run-tests, create-resource |
+| `~/.claude/skills/<nombre>/SKILL.md` | Todos tus proyectos | Skills personales que usas siempre: explicar código, resumir PRs, plantillas de commit |
+| `.claude/skills/<nombre>/SKILL.md` | Este proyecto (compartido con equipo) | Standards del equipo: python-review, run-tests, create-resource |
 
 **Las skills globales viajan contigo** — están disponibles en cualquier proyecto sin configuración adicional.
 
 ### Ejemplo: skill global para quien está aprendiendo
 
-Guarda en `~/.claude/skills/explain-code.md`:
+Guarda en `~/.claude/skills/explain-code/SKILL.md`:
 
 ```markdown
 ---
@@ -126,7 +153,7 @@ Ejecuta los tests del proyecto:
 No modifiques ningún archivo — solo reporta.
 ```
 
-Guarda como `.claude/skills/run-tests.md` → usa con `/run-tests`.
+Guarda como `.claude/skills/run-tests/SKILL.md` → usa con `/run-tests`.
 
 ---
 
@@ -170,12 +197,12 @@ Sigue estrictamente el estilo definido en CLAUDE.md.
 
 Este repo incluye dos skills listas para copiar en `examples/skills/`:
 
-- `python-review.md` — revisa calidad con flake8 + mypy
-- `run-tests.md` — corre pytest y reporta resultados
+- `python-review/SKILL.md` — revisa calidad con flake8 + mypy
+- `run-tests/SKILL.md` — corre pytest y reporta resultados
 
 Para usarlas:
 ```bash
-cp examples/skills/*.md .claude/skills/
+cp -r examples/skills/* .claude/skills/
 ```
 
 ---
@@ -189,13 +216,13 @@ cp examples/skills/*.md .claude/skills/
 1. **Instala las skills de examples/**: Copia las skills del repo al proyecto:
    ```bash
    mkdir -p .claude/skills
-   cp examples/skills/*.md .claude/skills/
+   cp -r examples/skills/* .claude/skills/
    ```
    Luego usa `/python-review` en `scratch.py`.
 
-2. **Crea tu primera skill**: Crea `.claude/skills/check-types.md` con instrucciones para correr `mypy` en el proyecto y reportar solo los errores de tipo. Pruébala con `/check-types`.
+2. **Crea tu primera skill**: Crea `.claude/skills/check-types/SKILL.md` con instrucciones para correr `mypy` en el proyecto y reportar solo los errores de tipo. Pruébala con `/check-types`.
 
-3. **Skill global personal**: Copia `examples/profiles/global-skill-explain-code.md` a `~/.claude/skills/explain-code.md`. Abre `scratch.py` y usa `/explain-code` para que Claude te lo explique.
+3. **Skill global personal**: Copia `examples/profiles/global-skill-explain-code/SKILL.md` a `~/.claude/skills/explain-code/SKILL.md`. Abre `scratch.py` y usa `/explain-code` para que Claude te lo explique.
 
 ---
 
@@ -241,7 +268,7 @@ Las skills en `.claude/skills/` se versionan con git — todo el equipo las tien
 /skills
 
 # Ver el contenido de una skill
-cat .claude/skills/python-review.md
+cat .claude/skills/python-review/SKILL.md
 ```
 
 ---
